@@ -1,0 +1,336 @@
+\section*{Introduction}
+
+Consider the van der Pol oscillator in the form used by
+De Maesschalck and Desroches \cite[(1.7)]{DD},
+\[
+ \dot x=y-F(x),\qquad \dot y=\eps(a-x),\qquad
+ F(x)=\frac{x^2}{2}+\frac{x^3}{3},\qquad a\ge-1/2.
+\]
+Fix a small $\eps>0$. As the bias $a$ varies, which periodic
+orbit takes longest to complete one circuit?
+
+We compare pairs $(a,\calO)$, where $\calO$ is a nonconstant
+periodic orbit at $a$, with time translates identified. We
+write $T$ for its least positive period and $P=\eps T$ for
+the same period in slow time. The reflection
+$(x,y,a)\mapsto(-1-x,1/6-y,-1-a)$ preserves time, which
+explains the restriction to one half-line. For each fixed
+$-1/2\le a<0$ the unique limit cycle is hyperbolic and
+attracting \cite[\S1.4]{DD}.
+
+In 2013 De Maesschalck and Desroches \cite[Definition~3.1]{DD}
+called a family of isolated cycles a \emph{maximal canard} if
+for each sufficiently small $\eps>0$ its member has greatest
+period among all pairs at that $\eps$. Guided by numerical
+continuation, they conjectured uniqueness and predicted two
+limits as $\eps\to0$, one in the plane and one after magnifying
+the jump \cite[\S3.2.3, Fig.~3.4]{DD}.
+
+We prove that for every sufficiently small $\eps>0$ exactly
+one pair with $a\ge-1/2$ maximizes $T$. We recover the predicted
+planar limit. On magnifying the jump, however, we find an equatorial
+arc that collapses to a point in the plane. We then show how a
+change in the slow equation alone can produce two local maxima
+of $T$. We compare their heights and give sufficient conditions
+for the higher peak to be the global maximum.
+
+\subsection*{A longer path can take less time}
+At $\eps=0$ the fast motion is horizontal. Its equilibria
+form the cubic $y=F(x)$ in Figure~\ref{fig:routes}, with folds
+at the origin and $(\ell,h)=(-1,1/6)$. For $0<y<h$ write
+$L(y)<M(y)<R(y)$ for the three roots of $F(x)=y$. Since the
+fast linearization is $-F'(x)$, the outer branches $L,R$ attract
+and the middle branch $M$ repels.
+
+\input{figures/routes}
+
+A canard cycle approaches the lower fold along an attracting
+branch, then stays close to the repelling branch for an interval
+of slow time. Kuehn \cite[\S1]{Kuehn} calls a trajectory common
+to the extended attracting and repelling slow manifolds a
+\emph{maximal canard}. We use \emph{longest-period canard}
+for the time criterion of \cite[Definition~3.1]{DD}.
+
+During a canard explosion an exponentially small change in
+bias can change the length of the repelling arc by order one.
+Krupa and Szmolyan \cite[Theorems~3.3--3.4, \S6]{KS} describe
+this transition for van der Pol. At the limiting bias $a=0$
+the singular paths combine slow motion on the cubic, governed
+by $dy/d(\eps t)=-x$, with horizontal jumps.
+
+From the origin the orbit climbs $M$ to height $\lambda$.
+A headless canard jumps right to $R$ and returns to the origin.
+A canard with a head jumps left to $L$, climbs to $h$ and jumps
+to $(r,h)$, where $r=1/2$, before descending along $R$.
+As $\lambda\uparrow h$ both paths tend to the transitory canard
+cycle $\Gamma$ of Figure~\ref{fig:routes}(b)
+\cite[\S1, Fig.~2]{DMR}, \cite[pp.~305--341]{DMRbook}.
+
+Which path takes longest? The jumps take zero slow time in
+the limit. A headless path with $\lambda<h$ omits parts of
+both the ascent and the descent of $\Gamma$. A path with a
+head travels farther to the left, but replaces the ascent on
+$M$ above $\lambda$ by a faster ascent on $L$, since
+$-L(y)>-M(y)>0$. Thus $\Gamma$ takes longest among these paths.
+Its slow time is
+\[
+       P_0=\int_r^\ell\frac{F'(x)}{-x}\dd x
+           =\int_{-1}^{1/2}(1+x)\dd x=\frac98.
+\]
+De Maesschalck and Desroches \cite[\S1.4]{DD} already pointed
+out that the slow times indicate at least one local maximum
+near $\Gamma$. A numerical example with a single peak appears
+in \cite[\S2.3, Fig.~3(a)]{KDK}.
+
+\subsection*{What happens at the jump?}
+Many cycles converge to $\Gamma$ with exponentially close
+biases. To distinguish their periods we use the geometry of the
+jump to parametrize the cycles. We prescribe a point near the
+upper fold and determine the bias by closing the orbit at the
+lower fold. At a fixed $x_e$ just to the right of $\ell$ we
+record the height $e$ of the rightward exit. If the orbit
+crosses $x=\ell$ to the left before exiting, we also record
+the depth $d=h-y$ at that crossing (Figure~\ref{fig:geometry}(a)).
+
+\input{geometry}
+
+The fold is quadratic, so we set $x=\ell+\delta X$ and
+$y=h+\delta^2v$. The factors in $\dot X$ and $\dot v$ are
+$\delta$ and $\eps/\delta^2$, respectively. Choosing
+$\delta=\eps^{1/3}$ gives the Riccati equation in the limit,
+\[
+ \frac{dX}{dv}=\frac{v+X^2/2-\delta X^3/3}{1+a-\delta X}
+              \ \longrightarrow\ v+X^2/2
+\]
+on compact sets as $\eps\to0$, $a\to0$. In Figure~\ref{fig:geometry}(b)
+the disk represents the $(X,v)$ plane. Its rim records the
+directions at infinity defined in \eqref{eq:rays}.
+As $v\to-\infty$, the ratio $X/\sqrt{-v}$ tends to $\sqrt2$
+in direction $M$ and to $-\sqrt2$ in direction $L$.
+The family of possible passages through the blown-up jump
+point also occurs in the study of how many cycles can coexist
+at a given bias \cite[\S2, Fig.~4]{DMR}.
+
+De Maesschalck and Desroches \cite[\S3.2.3, Fig.~3.3(b)]{DD}
+predicted a passage from $M$ through the interior directly to
+the outgoing horizontal direction $+x$. They left the choice
+of Riccati orbit open. The dashed curve in
+Figure~\ref{fig:geometry}(b), computed from the Airy function
+$\Bi$, illustrates one possibility.
+
+What rules out a direct passage in the limit? Raising the exit
+adds time near $x=-1$ and on the return near $x=1/2$. The
+limiting slow vertical speeds are $1$ and $-1/2$, so the two
+contributions per unit height are $1$ and $2$. In
+Section~\ref{sec:hemisphere} we prove that $dP/de\to3$ along the
+curve of closed orbits for any sequence approaching $\Gamma$
+with a direct limiting passage. Thus the period is still increasing.
+
+At the maximum the crossing depth $d$ has order
+$(\eps\log(1/\eps))^{2/3}$. The excursion to the left shrinks
+in the plane, with $(\ell-\min x)^3\sim\eps\log(1/\eps)$.
+Yet the rescaled crossing height $-d/\delta^2$ tends to $-\infty$.
+We show that $X/\sqrt{-v}$ takes every value strictly between
+$\sqrt2$ and $-\sqrt2$ at heights $v$ tending to $-\infty$.
+This accounts for the arc of the rim from $M$ to $L$. From $L$ there is a
+unique Riccati orbit tracking the attracting branch as
+$v\to-\infty$ \cite[Proposition~2.3]{KSfold}. It is given by
+the Airy function $\Ai$. Thus the planar limit is $\Gamma$ as
+in \cite[Fig.~1.2(c)]{DD}, while the magnified limit follows
+the two-part path in \cite[Fig.~3.3(a)]{DD}
+(Theorem~\ref{th:lift}).
+
+De Maesschalck and Desroches also asked how many critical
+periods occur near $\Gamma$ and how the maximum grows
+\cite[\S3.2.3]{DD}. Here the slow times per unit height on
+$M$ and $L$ differ by $(M-L)/(LM)\sim M-L$ as $y\uparrow h$.
+This is the case $n=0$ of Theorem~\ref{th:main}, which gives
+just one stationary period near $\Gamma$. It is a nondegenerate
+maximum on an attracting cycle at $a\sim-\eps$.
+Corollary~\ref{cor:vdp} gives the corrections of orders
+$\eps^{-1/3}$ and $\log(1/\eps)$ to $9/(8\eps)$.
+
+Brizard and Carrico \cite[(53), (68)]{BC} give approximations
+for the relaxation period and the bias of the canard transition.
+An expansion in powers of $\eps$ locates the transition,
+but all cycles near $\Gamma$ share the same bias expansion
+to every order (Lemmas~\ref{lem:match} and~\ref{lem:charts}).
+
+\subsection*{How a second peak can arise}
+Does the geometry of the transition itself imply a single peak?
+Carmona, Fern\'andez-Garc\'ia and Teruel
+\cite[Theorems~3.4--3.5]{CFT} prove unimodality as a function of
+cycle width on the canard interval of a piecewise linear model
+with a flat slow manifold. They also distinguish the longest
+cycle from their geometrically defined maximal canard.
+To test the role of the slow speed in a smooth system we keep
+the fast equation and consider the Li\'enard family
+\[
+         \dot x=y-F(x),\qquad \dot y=\eps(a-\psi(x)).
+\]
+Changing $\psi$ preserves the fast paths and changes the slow
+time per unit height, $1/|a-\psi(x)|$ where $\psi(x)\ne a$.
+For the period comparison we fix smooth $F,\psi$ and a compact
+bias interval $I$ with zero in its interior. As before, $F$ has only
+two critical points, a quadratic maximum at $\ell<0$ and a
+quadratic minimum at $0$, with $F(0)=0$ and $F(\ell)=h$.
+We require $F(x)\to\pm\infty$ as $x\to\pm\infty$, respectively,
+and $\psi(0)=0$. For each $a\in I$ the equation $\psi(x)=a$
+must have just one real root $x_a$, with $x_a>\ell$ and
+$\psi'(x_a)>0$. By rescaling we may take $-F''(\ell)=-\psi(\ell)=1$.
+
+We retain $L,M,R$ and $\Gamma$ for the branches and transitory
+cycle. At $a=0$ the time per unit height on $M,L$ is
+$g(x)=-1/\psi(x)$. We assume that the divided difference
+of the two densities has finite order at the upper fold,
+\[
+  \frac{g(M(y))-g(L(y))}{M(y)-L(y)}\sim B(h-y)^n
+  \quad(y\uparrow h),\qquad B>0,\quad n=0,1,\ldots .
+\]
+For every sufficiently small $\eps>0$ the pairs in a fixed
+neighborhood of $(0,\Gamma)$ lie on one smooth curve. We prove
+that $T$ restricted to this curve has at most three critical
+points there counted with multiplicities. There are one or
+two local maxima. At each maximum $a$ is a regular coordinate
+and $T_{aa}<0$. If there are two maxima, their heights differ
+(Theorem~\ref{th:main}). In Theorem~\ref{th:examples} we obtain
+two peaks for the van der Pol cubic by replacing $\psi=x$ with
+a polynomial $\psi_b$ of degree $13$, for each fixed $3\le b\le4$.
+
+To understand the two peaks, consider a cycle that crosses
+$x=\ell$ to the left. A higher exit adds time, but the longer
+the cycle follows $L$, the less its exit height responds to
+changes in the crossing depth $d$. At $y=h-D$ the fast
+contraction rate on $L$ is $F'(L(h-D))\sim\sqrt{2D}$ and the
+slow vertical speed tends to one. Integrating the leading
+contraction rate suggests the variable
+\[
+            w=\frac1\eps\int_0^d\sqrt{2D}\dd D
+              =\frac{2\sqrt2}{3\eps}\,d^{3/2}.
+\]
+All critical points near $(0,\Gamma)$ satisfy $d\to0$ and
+$d/\delta^2\to\infty$. In this range we differentiate along
+the curve of pairs, allowing $a$ to vary, and obtain
+\[
+ \frac12\frac{dT}{dw}=\calG-\Pi(d,\eps)+o(V),\qquad
+ \Pi=Bd^n+\beta\eps d^m+\gamma\eps^{p+1}.
+\]
+Here $\calG$ is the positive contribution from the exit and
+$\Pi$ describes the change in time below $h$. Either or both
+of the last two terms of $\Pi$ may be absent. The coefficients
+and integer exponents $m\ge0$, $p\ge1$ depend on finitely many
+derivatives at the folds. We write $V$ for the sum of the
+absolute values of the terms present in $\Pi$.
+
+When $w\to\infty$ with $w=O(\log(1/\eps))$, $\calG$ is
+asymptotic to a positive constant times $\exp(-w)/\delta$.
+A single term dominates $\Pi$. As $w$ increases by one, the
+relative change in this term tends to zero, whereas
+$\calG(w+1)/\calG(w)\to\exp(-1)$. We prove that $T_w$ has at
+most one zero on this scale. For $n=0$ we have $\Pi=B$
+and exactly one peak. For van der Pol, $B=1$ and
+the peak occurs at $w=\log(1/\delta)+O(1)$.
+
+The contribution $-Bd^n$ comes from replacing part of the
+ascent on $M$ by a faster ascent on $L$. For larger $n$ it
+can be so small that two corrections matter. The orbit leaves
+$y=F(x)$ during the crossing, so even the part of $g$ common
+to $M$ and $L$ can affect the period. This gives $\beta\eps d^m$.
+The bias needed to close the orbit can contribute $\gamma\eps^{p+1}$.
+With an additive bias these are the only further terms needed
+at leading order. After $\calG$ becomes negligible, the three
+terms in $\Pi$ can cancel at most twice. We estimate the error
+through two derivatives in $\log d$ to count critical points
+even near a double root.
+
+\subsection*{Which peak is higher?}
+Fix $b\in[3,4]$ and vary $a$. For the polynomials $\psi_b$
+defined in \eqref{eq:example}, $n=4$ and
+\[
+         \Pi=d^4-(1+b)\eps d^2+b\eps^2
+             =(d^2-\eps)(d^2-b\eps).
+\]
+At the shallow peak the exit term balances $b\eps^2$ at
+depth $d_{\log}$ of order $(\eps\log(1/\eps))^{2/3}$.
+For $d=\sqrt\eps\,u$ and fixed $u>0$ away from the roots,
+$P_d$ has the sign of $-(u^2-1)(u^2-b)$. There is a minimum
+near $u=1$ and a second maximum near $u=\sqrt b$.
+At and between the peaks the cycles repel and $a$ is a
+regular coordinate. Figure~\ref{fig:peaks}(a) sketches the
+slow periods $P_{\log}$ and $P_{\rm deep}$ at the two peaks
+for $b=3$.
+
+\input{figures/peaks}
+
+All critical cycles near $\Gamma$ have the same magnified limit
+(Theorem~\ref{th:lift}) and the same expansion of $T$ through
+the logarithmic term in \eqref{eq:time}. By integrating $P_d$
+between the peaks (Sections~\ref{sec:order} and
+\ref{sec:polynomial}) we obtain
+\begin{equation*}\tag{S}\label{eq:peakdifference}
+ S(b):=\lim_{\eps\downarrow0}
+       \frac{P_{\rm deep}-P_{\log}}{\eps^{11/4}}
+       =\frac{16\sqrt2}{231}b^{7/4}(3b-11).
+\end{equation*}
+For each fixed $b\ne11/3$ and sufficiently small $\eps>0$,
+the deeper peak is higher precisely when $S(b)>0$
+(Figure~\ref{fig:peaks}(b)). At $b=11/3$ the time lost
+before the minimum and the time regained after it balance
+to leading order. The limiting integral starts at $u=0$,
+but the actual comparison starts at the shallow peak.
+Omitting the short interval up to that peak removes a
+negative contribution. The resulting positive logarithmic
+correction gives the deeper peak the longer period
+(Lemma~\ref{lem:ordering}).
+
+More generally, whenever there are two maxima, the first has
+depth of order $(\eps\log(1/\eps))^{2/3}$ and the second of
+order $\eps^\alpha$ for some $0<\alpha<2/3$. To order the
+peaks we need only a finite number of coefficients in the
+expansion of the integrated derivative. If they all vanish,
+the positive logarithmic term from the shallow endpoint
+decides the comparison.
+
+\subsection*{When is the highest peak global?}
+The two strict inequalities in \eqref{eq:gaps} suffice for
+the highest peak near $\Gamma$ to be the unique maximum over
+all pairs with $a\in I$. The first requires that at zero bias
+a switch from $M$ to $L$ at any height $0\le\lambda<h$ shorten
+the ascent. At $\lambda=0$ this compares the relaxation cycle
+on the two outer branches with $\Gamma$. The second requires
+that the relaxation cycle at the lower endpoint of $I$ also
+take less slow time than $\Gamma$ at zero bias. Convexity then
+gives the same bound for the intervening biases. We classify
+the limiting paths and bound the time near the equilibrium to
+prove a strict gap away from the transition.
+
+For each fixed $b$ the polynomial examples pass both tests on
+some fixed interval $I_b$ about zero. The higher peak is then
+the unique global maximum on $I_b$ for all sufficiently small
+$\eps>0$. For van der Pol the tests hold on $[-1/2,1/2]$
+and a divergence argument excludes cycles for $a\ge0$. This
+proves global uniqueness on the entire half-line $a\ge-1/2$.
+
+\noindent\textbf{Organization.}
+After stating the results in Section~\ref{sec:results}, we
+bound the periods of distant cycles in Section~\ref{sec:global} and
+construct the cycles near $\Gamma$ in Sections~\ref{sec:close}
+and \ref{sec:pass}. We compute the period derivative in
+Section~\ref{sec:variation}, count its zeros in
+Section~\ref{sec:count} and compare maxima in Section~\ref{sec:order}.
+Section~\ref{sec:applications} gives the common period expansion
+and the cubic applications.
+
+\noindent\textbf{Conventions and notation.}
+Smooth means $C^\infty$. A dot denotes differentiation in
+the time of \eqref{eq:system}. We hold $\eps$ fixed when
+differentiating with respect to a section coordinate.
+We compare orbits in Hausdorff distance and biases in ordinary
+distance.
+
+All limits concern $\eps\downarrow0$ unless specified otherwise.
+For positive quantities, $f\asymp g_1$ means that their ratio
+is bounded above and away from zero. Constants in estimates may
+change between occurrences. Polynomial bounds are bounds by
+$C\eps^{-N}$ for a fixed $N$, and exponentially small errors
+are $O(e^{-c/\eps})$ with $c>0$.

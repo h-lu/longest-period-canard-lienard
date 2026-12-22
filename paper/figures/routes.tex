@@ -1,0 +1,53 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}[every node/.style=marklabel]
+  % One unit of height in the drawing is h=1/6. At y=h/2 the roots
+  % of the cubic are (-1-sqrt(3))/2, -1/2 and (-1+sqrt(3))/2.
+  \pgfmathsetmacro{\leftroot}{(-1-sqrt(3))/2}
+  \pgfmathsetmacro{\rightroot}{(-1+sqrt(3))/2}
+  % Exact cubic Bezier graph from x=a to x=b. The control points
+  % use the two endpoint tangents with increment (b-a)/3.
+  \def\heightat#1{((#1)*(#1)*(3+2*(#1)))}
+  \def\controlpoint#1#2{({(2*(#1)+(#2))/3},
+      {\heightat{#1}+2*(#1)*(1+(#1))*((#2)-(#1))})}
+  \def\cubic#1#2{(#1,{\heightat{#1}})
+       .. controls \controlpoint{#1}{#2} and \controlpoint{#2}{#1}
+       .. (#2,{\heightat{#2}})}
+  \foreach \i/\start/\stop/\titletext in
+     {0/-.5/\rightroot/{(a) Headless},
+      1/-1/.5/{(b) Transition $\Gamma$},
+      2/-.5/.5/{(c) With a head}} {
+    \begin{scope}[xshift=\i*4.2cm,x=1.59cm,y=2.45cm]
+      \draw[axis] (-1.58,0) -- (.65,0) node[below right,inner sep=1pt] {$x$};
+      \draw[axis] (0,-.065) -- (0,1.13) node[above] {$y$};
+      \draw[critical] \cubic{-1.5}{-1};
+      \draw[critical] \cubic{-1}{0};
+      \draw[critical] \cubic{0}{.535};
+      \draw[route,direction=.57] \cubic{0}{\start};
+      \draw[route,direction=.46] \cubic{\stop}{0};
+      \ifnum\i=0
+        \draw[alternate,direction=.43] (-.5,.5) -- (\rightroot,.5);
+        \node[above] at (-.25,.56) {$\lambda$};
+      \else
+        \draw[alternate,direction=.48] (-1,1) -- (.5,1);
+        \ifnum\i=1
+          \node[landmark,label=above:{$(\ell,h)$}] at (-1,1) {};
+          \node[landmark,label=above:{$(r,h)$}] at (.5,1) {};
+          \node[landmark,label=below left:{$0$}] at (0,0) {};
+        \else
+          \draw[alternate,direction=.52] (-.5,.5) -- (\leftroot,.5);
+          \draw[route,direction=.52] \cubic{\leftroot}{-1};
+          \node[below] at (-1.04,.45) {$\lambda$};
+        \fi
+      \fi
+      \node at (-1.54,.70) {$L$};
+      \node at (-.68,.33) {$M$};
+      \node at (.615,.55) {$R$};
+      \node[panel] at (-.46,-.32) {\titletext};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Slow arcs (solid) and jumps (dashed) of singular van der
+Pol cycles, with $\lambda=h/2$ in (a) and (c).}
+\label{fig:routes}
+\end{figure}

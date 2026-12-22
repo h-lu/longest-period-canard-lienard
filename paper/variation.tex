@@ -1,0 +1,443 @@
+\section{Reduction of the period derivative}\label{sec:variation}
+
+To determine the sign of the period derivative in
+\eqref{eq:Ps} we compare the two terms
+\[
+ kD_\delta(z_\delta,a)
+ \qquad\text{and}\qquad
+ \delta\int_{-\sigma_\eta}^0 g_a'(\ell+\delta X)W\dd v .
+\]
+Both can be small at the same depth. If $g'(\ell)=0$, comparing
+the densities on the two roots alone can miss a leading term
+in the integral. Indeed, the part of $g_a$ even in the signed
+coordinate $\zeta$ of \eqref{eq:signed} has the same value on
+both roots, but the orbit moves between them. By subtracting
+an exact differential we isolate three possible contributions
+to the average, from the difference in \eqref{eq:finite}, the
+even part of the density and the bias in \eqref{eq:formal}.
+
+\subsection{The exact variation}
+We work on the section \eqref{eq:srange}. For the part of
+the trajectory from $y_0$ to $h$ put $H(x)=h-F(x)$, $D=h-y$.
+Then $H=\zeta^2/2$, $\zeta'(\ell)=1$. Write
+\begin{equation}\label{eq:split}
+              g_a(x)=A(H(x),a)+\zeta(x) C(H(x),a).
+\end{equation}
+Set $A(D)=A(D,0)$ and $C(D)=C(D,0)$.
+These functions are smooth up to $D=0$ by taking the even part
+and dividing the odd part by $\zeta$. In particular $A(0)=1$
+and $C(D)=BD^n+O(D^{n+1})$ by \eqref{eq:finite}, since
+$M(h-D)-L(h-D)=2\sqrt{2D}(1+O(D))$. With
+$J_a^0=(1+aA)^2-2a^2 D C^2$ we have, by $g_a=g/(1+ag)$,
+\begin{equation}\label{eq:bias}
+ C(D,a)=\frac{C}{J_a^0},\qquad
+ A(D,a)=\frac{A}{1+aA}-\frac{2aD C^2}{(1+aA)J_a^0} .
+\end{equation}
+
+To measure the effect of the displacement from $y=F(x)$ on
+the even part, set
+\[
+ E_a(U,D)=\frac{A(U,a)-A(D,a)}{U-D}
+           =\int_0^1\partial_1 A(D+u(U-D),a)\dd u .
+\]
+Along the trajectory we have $H-D=y-F(x)$, so
+$(H-D)\dd y=\eps q_a(x)\dd x$. Put
+$B_a(x,D)=\int_\ell^x q_a(t)E_a(H(t),D)\dd t$.
+Since $\dd D=-\dd y$,
+\begin{equation}\label{eq:exact}
+ (A(H,a)-A(D,a))\dd y=\eps\,dB_a+\eps\,\partial_D B_a\dd y .
+\end{equation}
+Apart from $A(D,a)\dd y$ and the exact differential, the
+remaining density is $\zeta C(H,a)+\eps\partial_D B_a$.
+Its $x$ derivative is
+\begin{equation}\label{eq:J}
+ J(x,D,a,\eps)=\partial_x\bigl(\zeta C(H,a)\bigr)
+                       +\eps q_a(x)\partial_D E_a(H,D).
+\end{equation}
+
+For the exponential dependence on $s$ use
+\begin{equation}\label{eq:w}
+ \kappa=2\sqrt2/3,\qquad w=\kappa s^{3/2},\qquad
+             \frac{dw}{ds}=\sqrt{2s},\qquad P_d=\sqrt{2d}\,T_w.
+\end{equation}
+Define the average of $J$ and the contribution from the exit by
+\begin{align}
+ \calA_s J&=\frac{1}{2\sqrt{2s}}\int_{-\sigma_\eta}^0
+             J(\ell+\delta X,-\delta^2v,a,\eps)W(v)\dd v,
+                                                  \label{eq:average}\\
+ \widehat D_\delta(z,a)&=D_\delta(z,a)-
+       \delta^2 Q(z)E_a(H(\ell+\delta z),0),\notag\\
+ \calG&=\frac{k\,\widehat D_\delta(z_\delta,a)}
+                         {2\delta\sqrt{2s}} .\label{eq:G}
+\end{align}
+Here and below we evaluate these expressions at the closing
+bias. By Lemma~\ref{lem:exit}, $\widehat D_\delta$ is bounded
+below by a positive constant. Using \eqref{eq:exact} to
+compute the variation at fixed $a$, we obtain
+\begin{equation}\label{eq:slope}
+              T_w/2=\calG-\calA_s J+O(e^{-c/\eps}).
+\end{equation}
+Indeed, at fixed $a$ the integral of $A(D,a)$ from $y_0$ to
+$h$ is independent of $s$. Since $\partial_s x=-\delta W$
+at fixed $v$, the variation of the remaining density replaces
+$g_a'$ by $J$ in \eqref{eq:Ps}. At $v=0$ the endpoint term
+$\eps B_a$ contributes
+$-\eps\delta k Q(z_\delta)E_a(H(\ell+\delta z_\delta),0)$
+to $P_s$, giving the correction in $\widehat D_\delta$.
+The entrance variation is exponentially small. We now use
+$T_w=P_s/(\eps\sqrt{2s})$.
+
+By Lemma~\ref{lem:match} the error in \eqref{eq:slope} remains
+exponentially small after two more derivatives in $\log s$.
+We write $\calD=\partial_{\log s}=\partial_{\log d}$ for this
+derivative along the closed family at fixed $\eps$.
+
+\subsection{The exponentially decreasing contribution}
+To count critical points on the logarithmic scale we need the
+decay rate of $\calG$. To locate the peak to within $o(1)$
+in $w$ as in \eqref{eq:wlog}, we also need the prefactor $A_*$
+in \eqref{eq:sharp}. An estimate of $z_\delta-z_*$ will
+control the exit term in the period expansion \eqref{eq:time}.
+
+\begin{lemma}\label{lem:transmission}
+Along \eqref{eq:escape},
+\begin{equation}\label{eq:logs}
+ \partial_w\log\calG\to-1,\qquad
+ z_\delta=z_*+O(\delta+e^{-w}).
+\end{equation}
+If also $w=O(R_\delta)$, then
+\begin{equation}\label{eq:sharp}
+           \calG\sim A_* e^{-w}/\delta,\qquad
+           A_*=\frac{\Lambda}{2^{5/3}\pi\Ai'(\alpha_1)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The weight $W$ concentrates in a height interval
+$v+s=O(s^{-1/2})$ centered at the crossing $X(-s)=0$.
+We use this concentration to compute the logarithmic derivative,
+then compare the passage from the crossing to $v=0$ with the
+Airy equation to calculate the coefficient.
+
+\textbf{Step 1. Logarithmic derivative.}
+Use \eqref{eq:theta} and define
+\begin{equation}\label{eq:kernel}
+ \calK(\theta)=W(-s+\theta/\sqrt s)/s
+    =\frac1{q_a(\ell)}
+      \exp\left(\int_0^\theta \partial_Y \mathcal F(Y(u),u)\dd u\right)
+\end{equation}
+on $-\sqrt s(\sigma_\eta-s)\le\theta\le s^{3/2}$, with $\mathcal F$ as
+in \eqref{eq:Y}. By \eqref{eq:Wbound} and \eqref{eq:tanh},
+$\calK\le C e^{-c|\theta|}$ and
+$\calK\to\sech^2(\theta/\sqrt2)$ locally uniformly.
+Thus the integral of $\calK$ over $|\theta|>A$ is $O(e^{-cA})$,
+although $X$ itself is of order $\sqrt s$ at each fixed
+$\theta\ne0$ by \eqref{eq:tanh}. At fixed $a$,
+differentiation of \eqref{eq:W} gives
+\[
+ \partial_s\log k=\frac1s+f_X(0,-s)-\int_{-s}^0 f_{XX} W\dd v.
+\]
+After division by $\sqrt{2s}$ the first two terms tend to zero
+by \eqref{eq:convex}. For the integral,
+$f_{XX}=\partial_Y^2\mathcal F\to1$ on compact $\theta$-intervals,
+and hence by dominated convergence
+\[
+ \frac1{\sqrt{2s}}\int_{-s}^0 f_{XX}W\dd v
+     =\frac1{\sqrt2}\int_0^{s^{3/2}} f_{XX}\calK\dd\theta
+     \ \longrightarrow\
+          \frac1{\sqrt2}\int_0^\infty\sech^2(\theta/\sqrt2)\dd\theta=1 .
+\]
+At fixed $a$ the $s$ derivative of
+$\widehat D_\delta(z_\delta,a)$ is $O(k)$. The partial $a$
+derivatives of $\log k$ and $\widehat D_\delta$ have polynomial
+bounds, whereas $da/ds$ is exponentially small. Thus along
+the closed family
+\[
+ \partial_w\log\calG
+ =\frac{1}{\sqrt{2s}}\left(\left.\partial_s\log k\right|_a
+                  -\frac1{2s}+O(k)\right)+o(1)\longrightarrow-1 .
+\]
+
+\textbf{Step 2. Comparison with the Riccati equation.}
+Let $X^0$ solve \eqref{eq:ric} with $X^0(-s)=0$. Both $X$
+and $X^0$ satisfy \eqref{eq:barriers} with $X,X^0<0$ for
+$0<\sigma<s$. By \eqref{eq:convex} the secant slope of $f$
+between them is at most $-c\sqrt\sigma$ when
+$2\le\sigma\le s$ and $s-\sigma\ge1/(2\sqrt\sigma)$.
+As in Step~2 of Lemma~\ref{lem:cross}, the integral of the
+absolute slope over the remaining depths in $[0,s]$ is bounded.
+Thus \eqref{eq:propagator} holds for the secant slope on
+$0\le\sigma\le\sigma_1\le s$. The residual of $X^0$ in
+\eqref{eq:inner} has modulus at most $C\delta(1+\sigma)^{3/2}$.
+Integrating against the propagator to zero, bounded by
+$C e^{-c\sigma^{3/2}}$, gives $z_\delta-X^0(0)=O(\delta)$.
+For the whole interval the uniform bound on the propagators
+suffices to give $\sup_{[-s,0]}|X-X^0|\le C\delta(1+s)^{5/2}$.
+If $w=O(R_\delta)$, it follows from \eqref{eq:convex} and
+\eqref{eq:W} that $\log(k/k^0)=O(\delta(1+s)^{7/2})=o(1)$,
+where $k^0$ denotes the variation for \eqref{eq:ric}.
+
+In the variable $\xi=-2^{-1/3}v$ the Airy function combination
+for $X^0$ is $p=\Ai+\alpha_s\Bi$, with
+$\alpha_s=-\Ai'(\xi_s)/\Bi'(\xi_s)$ and $\xi_s=2^{-1/3}s$.
+We use \cite[(9.2.7), (9.7.6), (9.7.8)]{DLMF},
+\[
+ \Ai\Bi'-\Ai'\Bi=1/\pi,\qquad
+ -2\Ai'(\xi)\sim\frac{\xi^{1/4}}{\sqrt\pi}e^{-2\xi^{3/2}/3},
+ \quad \Bi'(\xi)\sim\frac{\xi^{1/4}}{\sqrt\pi}e^{2\xi^{3/2}/3}
+\]
+as $\xi\to+\infty$. Thus $\alpha_s\sim e^{-w}/2$ and
+$X^0(0)=z_*+O(e^{-w})$. Since $p(\xi_s)=1/(\pi\Bi'(\xi_s))$,
+integration of $X^0$ in \eqref{eq:W} gives
+\[
+             k^0=s\frac{p(\xi_s)^2}{p(0)^2}
+               \sim\frac{2^{1/6}\sqrt s}{\pi\Ai(0)^2}e^{-w}.
+\]
+Now let $p=\Ai+\alpha\Bi$ and vary $\alpha$ near zero.
+By the Wronskian, $dX(0)/d\alpha$ at zero is
+$2^{2/3}/(\pi\Ai(0)^2)$. Implicit differentiation of
+$p(-2^{-1/3}b)=0$ at $b=b_*$ gives
+$db/d\alpha=-2^{1/3}/(\pi\Ai'(\alpha_1)^2)$ there.
+Dividing $db/d\alpha$ by $dX(0)/d\alpha$ gives
+$-b'(z_*)=2^{-1/3}\Ai(0)^2/\Ai'(\alpha_1)^2$.
+Together with Lemma~\ref{lem:exit} this proves \eqref{eq:sharp}.
+\end{proof}
+
+\subsection{Three terms in the average}
+The average \eqref{eq:average} can be approximated by an integral
+at fixed height. For $d>0$ set
+\begin{equation}\label{eq:J0}
+ J_0(d,a,\eps)=\frac{1}{2\sqrt{2d}}
+       \int_{L(h-d)}^{M(h-d)} J(x,d,a,\eps)\dd x .
+\end{equation}
+It extends smoothly to $d=0$ by the signed coordinate $\zeta$.
+The coefficients in its expansion can be read from
+\eqref{eq:bias} and \eqref{eq:aj}. Write $A_j=A^{(j)}(0)/j!$.
+We form a polynomial $\Pi$ by the following rules.
+\begin{itemize}
+\item Include $B d^n$ from \eqref{eq:finite}.
+\item If $A_j\ne0$ for some $2\le j\le n$, use the least such $j$
+and include $\beta\eps d^m$, where
+\begin{equation}\label{eq:beta}
+             m=j-2,\qquad
+             \beta=A_j c_j,\qquad
+             c_j=\sum_{i=0}^{j-2}\frac{j-1-i}{2i+1}.
+\end{equation}
+\item If $A_1\ne0$ and $a_p\ne0$ for some $1\le p\le n-1$,
+use the least such $p$ and include $\gamma\eps^{p+1}$ where
+$\gamma=-A_1^2 a_p$.
+\end{itemize}
+Thus, omitting absent terms, we use
+\begin{equation}\label{eq:poly}
+ \Pi=B d^n+\beta\eps d^m+\gamma\eps^{p+1},\qquad
+ V=|B|d^n+|\beta|\eps d^m+|\gamma|\eps^{p+1}.
+\end{equation}
+We measure errors relative to $V$ so that the bounds remain
+useful even where the terms of $\Pi$ cancel. To compare peak
+heights we also need to show that the coefficient of $\tau$
+in the error is $O(V\sqrt d)$.
+
+\begin{proposition}\label{prop:average}
+Under \eqref{eq:escape}, for $i=0,1,2$ we have
+\begin{align}
+ \calD^i(\calA_s J-J_0)&=O\bigl(V(\sqrt d\,\tau+\tau^2)\bigr),
+                                                 \label{eq:precision}\\
+ \calD^i(J_0-\Pi)&=o(V).\label{eq:leading}
+\end{align}
+The first estimate also holds for $s\to\infty$ and $d$ in a
+sufficiently small fixed interval $0<d\le d_0$, $d_0<\eta/4$.
+In particular if $d\to d_1\in(0,d_0]$ and $\eps\to0$, then
+$\calA_s J\to C(d_1)$.
+\end{proposition}
+
+\begin{proof}
+We first factor out the powers of $d$ and $\eps$ in $J$ and
+compute their coefficients at fixed height. We then compare the
+crossing in \eqref{eq:Y} with the autonomous one at $\tau=0$.
+A symmetry at $d=0$ will account for the factor $\sqrt d$ in
+the linear error.
+
+\textbf{Step 1. Factorization at the crossing.}
+With $r_d=\sqrt d$, the variables in \eqref{eq:theta} give
+\[
+ x=\ell+r_d Y,\qquad H=dY^2\phi(r_d Y),\qquad
+ D=d(1-\tau\theta).
+\]
+In \eqref{eq:J} the contribution from the odd part of
+\eqref{eq:split} is
+$\zeta'(x)(C(H,a)+2H\partial_1 C(H,a))$. By \eqref{eq:bias}
+it is $d^n$ times a smooth function of $r_d,Y,a$ that is even
+in $Y$ at $r_d=0$.
+
+For the even contribution we use
+\[
+ \partial_D E_a(H,D)=\int_0^1(1-u)\partial_1^2 A(D+u(H-D),a)\dd u .
+\]
+Suppose first that $n\ge2$. If the second term of
+\eqref{eq:poly} is absent, use $m=n-1$ in this proof.
+In either case $A(U)=1+A_1 U+U^{m+2}A_{\rm rem}(U)$ with
+smooth remainder. From \eqref{eq:bias} we obtain
+\begin{equation}\label{eq:decomp}
+ \partial_1^2 A(U,a)=U^m B_1(U,a)
+              -\frac{2aA_1^2}{(1+a(1+A_1 U))^3}
+\end{equation}
+with $B_1$ smooth. Indeed the difference from
+$(1+A_1U)/(1+a(1+A_1U))$ before differentiating is divisible
+by $U^{m+2}$, since $UC(U)^2=O(U^{2n+1})$.
+Thus the even contribution in \eqref{eq:J} is a sum of smooth
+factors times $\eps d^m$ and, if $A_1\ne0$, $\eps a$.
+After factoring out these powers, each function depends on
+$r_d,Y,\tau\theta,a$ and is even in $Y$ at $r_d=0$.
+For $n\le1$ we need only factor out $\eps$ from the even
+contribution. The resulting smooth factor is again even in $Y$
+at $r_d=0$.
+
+At the closing bias all these prefactors are $O(V)$ in
+absolute value. Indeed, for $n\ge2$ the absence of $j$ in
+\eqref{eq:beta} leaves $\eps d^{n-1}$. If $A_1\ne0$ and no
+$p$ occurs in \eqref{eq:poly}, then $\eps a=O(\eps^{n+1})$
+by \eqref{eq:formal}. Both bounds are $o(d^n)$ since
+$\eps/d=\delta/s\to0$. For $n\le1$ the same conclusion holds
+for the extra factor $\eps$. These estimates persist under two
+$\calD$ derivatives because the derivatives of the bias are
+exponentially small.
+
+\textbf{Step 2. Integration at fixed height.}
+At the endpoints in \eqref{eq:J0} we have
+$\zeta=\pm\sqrt{2d}$ and $H=d$. Thus integrating
+$\partial_x(\zeta C(H,a))$ gives exactly $C(d,a)$ after
+normalization. For the even term from $A_jU^j$ at $a=0$,
+\[
+ \partial_D\frac{H^j-D^j}{H-D}
+          =\sum_{i=0}^{j-2}(j-1-i)H^i D^{j-2-i}.
+\]
+At $D=d$, substitution $\zeta=\sqrt{2d}\,v$ in
+\eqref{eq:J0} gives $H^i D^{j-2-i}=d^{j-2}v^{2i}$.
+Since $q_0(\ell)=\zeta'(\ell)=1$ and
+$\tfrac12\int_{-1}^1v^{2i}\dd v=1/(2i+1)$, we get
+the coefficient \eqref{eq:beta}.
+The second term of \eqref{eq:decomp} gives
+$-\eps a A_1^2(1+O(d+|a|))$ after the integration in $u$ and
+the same substitution. All integrated factors are smooth in
+$d,a$ by symmetry of the integration interval in $\zeta$.
+In particular for $n\ge2$ there are smooth $J_1,J_2,J_3$ with
+\begin{equation}\label{eq:Jform}
+     J_0=d^n J_1(d,a)+\eps d^m J_2(d,a)+\eps a J_3(d,a),
+\end{equation}
+where $J_1(0,0)=B$, $J_2(0,0)=\beta$ if $j$ exists, and
+$J_3(0,0)=-A_1^2$ with $J_3\equiv0$ if $A_1=0$.
+Consequently Taylor expansion and \eqref{eq:formal} give
+\eqref{eq:leading}, including its derivatives.
+
+\textbf{Step 3. Dependence of the crossing on $\tau$.}
+In \eqref{eq:average} substitute \eqref{eq:theta} to get
+\begin{equation}\label{eq:KJ}
+          \calA_s J=\frac{1}{2\sqrt2}\int\calK(\theta)
+                       J(\ell+r_dY,d(1-\tau\theta),a,\eps)\dd\theta ,
+\end{equation}
+over the interval of \eqref{eq:kernel}. To evaluate the
+constant term, keep the prefactors from Step~1 fixed and set
+$\tau=0$ in the smooth factors and the kernel. For fixed
+$r_d>0$ and $a$, the autonomous solution through $Y=0$
+decreases on the whole line from $(M(h-d)-\ell)/r_d$ to
+$(L(h-d)-\ell)/r_d$. Its derivative satisfies the variational
+equation with initial value $-1/q_a(\ell)$, so $\calK=-Y_\theta$.
+Consequently $\calK\dd\theta=-\dd x/r_d$. Reversing the
+limits gives exactly \eqref{eq:J0}.
+
+We justify Taylor expansion in \eqref{eq:KJ} separately for
+each smooth factor in Step~1. First consider the actual
+interval, where $|Y|\le C\sqrt{1+|\theta|}$ by
+\eqref{eq:barriers}. At fixed $\theta,a$ the operator
+$s\partial_s$ acts on the right side of \eqref{eq:Y} through
+\[
+                \tfrac12 r_d\partial_{r_d}
+                           -\tfrac32\tau\partial_\tau .
+\]
+The differentiated coefficients are bounded by polynomials in
+$1+|\theta|$, since $r_dY$ stays in the box and
+$q_a$ is bounded away from zero. By \eqref{eq:propagator}
+the propagators are bounded on both sides of $\theta=0$ in
+the direction of increasing $|\theta|$. Thus the first two
+such derivatives of $Y$
+are polynomially bounded in $1+|\theta|$, by variation of constants
+with zero initial data. By \eqref{eq:kernel} the corresponding
+bounds for $\calK$ are polynomials times $e^{-c|\theta|}$.
+The same reasoning includes derivatives in $a$ and one
+$\theta$ derivative by the equations. This controls the
+derivatives of the integrands after removal of their prefactors.
+Put $\Theta=1/(2\tau)$. The endpoints in \eqref{eq:kernel}
+are $-\sqrt s(\sigma_\eta-s)\le-3/\tau$ and $1/\tau$, since
+$s\le\sigma_\eta/4$. Let $\theta_b$ denote either endpoint
+or one of the cutoffs $\pm\Theta$. For $j=1,2$ we have
+\[
+ |\theta_b|\ge\Theta,\qquad
+ |\calD^j\theta_b|\le C|\theta_b|,
+\]
+because $\calD$ multiplies each power of $s$ by its exponent
+and $s^{3/2}\le\sqrt s\,\sigma_\eta/4$ at the left endpoint.
+Thus each boundary term from differentiating the tail integrals
+over $|\theta|>\Theta$ is bounded, for some fixed $N$, by
+\[
+ C(1+|\theta_b|)^N e^{-c|\theta_b|}=O(e^{-c'/\tau}).
+\]
+Here $0<c'<c/2$. Integration of the bounds on the integrands
+gives the same estimate for the tails and their first two
+$\calD$ derivatives.
+
+On $|\theta|\le1/(2\tau)$ we now treat $r_d,a$ and a variable
+$\tau'$ with $|\tau'|\le\tau$ as independent in \eqref{eq:Y}
+and \eqref{eq:kernel}. The solutions are uniformly bounded
+there. Indeed $1-\tau'\theta\in[1/2,3/2]$, so in either direction
+from zero the modulus of $Y$ increases at a uniformly positive
+rate for $|Y|$ small, and decreases for $|Y|$ large. Beyond a
+fixed distance the variational coefficient in the direction
+of integration is at most $-c$, since
+$\partial_Y \mathcal F=Y/(1+a)+O(r_d)$ on this bounded set.
+By the same differentiation argument, any fixed number of
+derivatives in these independent variables of $Y$ have polynomial
+bounds in $1+|\theta|$. For $\calK$ there is again the additional
+factor $e^{-c|\theta|}$. The estimates hold also at $r_d=0$
+and at $\tau'=0$.
+
+\textbf{Step 4. Cancellation of the first variation.}
+Let $\mathcal I(\theta,\tau')$ denote the product of $\calK$ with
+one of the smooth factors of Step~1, suppressing $r_d$ and $a$.
+On $|\theta|\le1/(2\tau)$ we have
+\[
+ \mathcal I(\theta,\tau)=\mathcal I(\theta,0)+\tau \mathcal I_{\tau'}(\theta,0)
+   +\tau^2\int_0^1(1-u) \mathcal I_{\tau'\tau'}(\theta,u\tau)\dd u .
+\]
+By Step~3 the integrated remainder is $O(\tau^2)$ even after
+up to two applications of $r_d\partial_{r_d}$ and
+$\tau\partial_\tau$ in any order. The terms from differentiating
+the cutoffs $\pm\Theta$ are $O(e^{-c'/\tau})$. At $\tau'=0$
+the bounds of Step~3 hold on the whole line, so extending each
+of the two Taylor coefficient integrals to $\mathbb R$ also
+costs $O(e^{-c'/\tau})$ through the same orders of differentiation.
+Since $1/\tau=d^{3/2}/\eps$, we absorb these errors in
+$O(\tau^2)$ and keep the closing error $O(e^{-c/\eps})$
+in \eqref{eq:slope} separate.
+At $r_d=0$ the simultaneous replacement
+$(\theta,\tau',Y)\mapsto(-\theta,-\tau',-Y)$ preserves
+\eqref{eq:Y} and the value of $\calK$ at corresponding points.
+The smooth factor is even in $Y$ there and depends explicitly
+on $\theta$ only through $\tau'\theta$. Thus at $r_d=0$ we
+have $\mathcal I(-\theta,-\tau')=\mathcal I(\theta,\tau')$, so
+$\mathcal I_{\tau'}(\theta,0)$ is odd and its integral vanishes.
+By the derivative bounds of Step~3 this integral is $O(r_d)$
+for general $r_d$, also after the indicated logarithmic
+derivatives. Restoring the $O(V)$ prefactors gives
+\eqref{eq:precision}, with the tails and boundary terms
+contributing $O(V\tau^2)$. The estimates before multiplication
+are uniform for $a$ near zero. The derivatives of $a(s)$
+contribute only $O(e^{-c/\eps})$ by Lemma~\ref{lem:match}.
+
+Finally, let $d\to d_1\in(0,d_0]$ and $\eps\to0$. In
+\eqref{eq:J0} the normalized integral of the first term
+of \eqref{eq:J}, from the odd part $\zeta C(H,a)$ of
+\eqref{eq:split}, equals $C(d,a)\to C(d_1)$ by Step~2.
+The second term contributes $O(\eps)$ by smoothness.
+Since $\tau\to0$, \eqref{eq:precision} gives
+$\calA_s J\to C(d_1)$.
+\end{proof}

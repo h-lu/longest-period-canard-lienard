@@ -1,0 +1,181 @@
+\section{How many local maxima can occur?}\label{sec:count}
+
+There are two ways for the derivative in \eqref{eq:slope} to
+vanish. On the logarithmic scale $\calG$ can balance a single
+term of $\Pi$. Along a critical sequence satisfying
+\eqref{eq:escape} with $w/R_\delta\to\infty$, the exit
+contribution is negligible. Then $\Pi=o(V)$, so at least two
+terms must cancel to leading order. We count critical points
+in both regimes, allowing for multiple roots.
+
+\subsection{The scales of the critical points}
+Write $\Pi=\sum b_{ij}d^i\eps^j$ with nonzero coefficients.
+Choose $(i_0,j_0)$ minimizing $2i+3j$, taking the largest $i$
+in case of a tie, and put
+\begin{equation}\label{eq:degree}
+ \nu_0=2i_0+3j_0,\quad b_0=b_{i_0j_0},\quad
+ s_0=\left((1+\nu_0)R_\delta/\kappa\right)^{2/3},\quad
+ M_\eps=|b_0|\delta^{\nu_0}s_0^{i_0}.
+\end{equation}
+For $0<\alpha<2/3$ define
+\begin{equation}\label{eq:edges}
+ h_\alpha=\min_{i,j}(j+\alpha i),\qquad
+ B_\alpha(u)=\sum_{j+\alpha i=h_\alpha} b_{ij}u^i .
+\end{equation}
+We use the finitely many $\alpha$ for which $B_\alpha$ has
+at least two terms. These correspond to the relevant edges
+of the lower Newton polygon. The following test describes the
+possibilities near $\Gamma$.
+
+\begin{proposition}\label{prop:count}
+Under the local assumptions of Theorem~\ref{th:main}, there is
+a fixed neighborhood of $(0,\Gamma)$ in which for all sufficiently
+small $\eps$ the following list exhausts the critical points.
+\begin{itemize}
+\item If $b_0>0$, there is exactly one critical point with
+$w\le(2+2n)R_\delta$. It is a nondegenerate maximum, with
+\begin{equation}\label{eq:wlog}
+       w_{\log}=\log\frac{A_*}{\delta M_\eps}+o(1),\qquad
+       d_{\log}=\delta^2(w_{\log}/\kappa)^{2/3}.
+\end{equation}
+If $b_0<0$ there is no critical point in this range.
+\item For each positive root $u_0$ of $B_\alpha$ of multiplicity
+$k_0$, fix a sufficiently small closed interval about $u_0$.
+There are at most $k_0$ critical points counted with multiplicity
+with $d/\eps^\alpha$ in this interval. Any such points satisfy
+$d/\eps^\alpha\to u_0$. For a simple root there is exactly one.
+It is a nondegenerate maximum if $B_\alpha'(u_0)>0$ and a
+nondegenerate minimum if $B_\alpha'(u_0)<0$.
+\end{itemize}
+The total multiplicity of the positive roots over all the
+polynomials in \eqref{eq:edges} is at most two.
+\end{proposition}
+
+\begin{proof}
+We first localize the critical points on a fixed portion of
+the curve of cycles. We then count them on the logarithmic
+and algebraic scales.
+
+\textbf{Step 1. A fixed interval of depths.}
+Since $B>0$ in \eqref{eq:finite}, we can fix $d_0\in(0,\eta/4)$
+small enough that $C(d)>0$ for $0<d\le d_0$. Consider the
+sections \eqref{eq:others} together with \eqref{eq:srange}
+truncated at $d=d_0$. For all small $\eps$ they cover every
+pair in some fixed neighborhood of $(0,\Gamma)$. Otherwise we
+could choose uncovered pairs approaching $(0,\Gamma)$ as
+$\eps\to0$, contrary to Lemma~\ref{lem:charts} and the necessity
+of $d\to0$ on the crossing section.
+
+We next show that any critical sequence on this union
+satisfies \eqref{eq:escape}. Indeed bounded $s$ and both
+other sections are excluded by \eqref{eq:Ps} and
+\eqref{eq:signother}. If $d\to d_1\in(0,d_0]$, then $\calG\to0$
+by \eqref{eq:mass} and $\calA_s J\to C(d_1)>0$ by
+Proposition~\ref{prop:average}. Hence $T_w<0$ eventually, ruling
+out a critical sequence with this limit. In particular $T_w<0$
+at $d=d_0$ for small $\eps$. On each of the scales below we
+have $d\to0$. By \eqref{eq:approach} the critical points we
+find there eventually lie in the fixed neighborhood.
+
+\textbf{Step 2. Logarithmic scale.}
+Suppose \eqref{eq:escape} holds with $w=O(R_\delta)$.
+Then
+\[
+       \Pi\sim b_0\delta^{\nu_0}s^{i_0},\qquad
+       V\sim |b_0|\delta^{\nu_0}s^{i_0}.
+\]
+Indeed $d^i\eps^j=\delta^{2i+3j}s^i$, where $s\to\infty$
+at most as a power of $R_\delta$. Thus the smallest $2i+3j$
+dominates, and among terms of this degree the largest $i$
+dominates. At a zero of $T_w$, by \eqref{eq:slope},
+\eqref{eq:sharp} and Proposition~\ref{prop:average}, we must
+therefore have $b_0>0$. Taking logarithms gives
+\[
+       w=(1+\nu_0)R_\delta-i_0\log s+\log(A_*/b_0)+o(1).
+\]
+Thus $s\sim s_0$ and \eqref{eq:wlog} is necessary. Since
+$\nu_0\le 2n$, every such zero has $w<(2+2n)R_\delta$. Conversely,
+when $b_0>0$, write $w_0=\log(A_*/(\delta M_\eps))$. On every
+bounded interval of $v$,
+\begin{equation}\label{eq:logprofile}
+             \frac{T_w(w_0+v)}{2M_\eps}\longrightarrow e^{-v}-1
+                                           \quad\text{in }C^1(v).
+\end{equation}
+For convergence of the derivative we use \eqref{eq:logs} and
+$\partial_w=(\sqrt2 s^{3/2})^{-1}\calD$ in
+\eqref{eq:precision}--\eqref{eq:leading}. The limit changes
+sign at $v=0$ and has strictly negative derivative there.
+Since every zero on this scale satisfies $w-w_0=o(1)$,
+there is exactly one, and $T_{ww}<0$ at that zero.
+
+\textbf{Step 3. Algebraic scales.}
+Let $w/R_\delta\to\infty$. By \eqref{eq:mass} the function
+$\calG$ and its first two $\calD$ derivatives are smaller
+than any power of $\eps$, since derivatives of $\log k$ have
+polynomial bounds. Since $V\ge B\delta^{2n}$, we must have
+$\Pi=o(V)$ at a critical point.
+Pass to a subsequence with $\log d/\log\eps\to\alpha\in[0,2/3]$.
+At $\alpha=0$ the unique leading term is $B d^n$. At
+$\alpha=2/3$ the term indexed by $(i_0,j_0)$ still dominates
+since $s\to\infty$ more slowly than any power of $1/\eps$.
+Both alternatives contradict $\Pi=o(V)$.
+
+For $0<\alpha<2/3$ write $u=d/\eps^\alpha=\eps^{o(1)}$.
+In $d^i\eps^j=\eps^{j+\alpha i}u^i$ only the terms minimizing
+$j+\alpha i$ can compete. If $u$ tends to zero or infinity,
+the lowest or highest power of $B_\alpha$ dominates, respectively.
+Thus after extraction $u\to u_0>0$ with $B_\alpha(u_0)=0$.
+
+Conversely, on each compact interval of $u>0$ at
+$d=\eps^\alpha u$, we have $\calD=u\,d/du$ and
+\begin{equation}\label{eq:edgeconv}
+ \frac{T_w}{2\eps^{h_\alpha}}\longrightarrow -B_\alpha(u)
+                                         \quad\text{in } C^2(u)
+\end{equation}
+by \eqref{eq:slope} and Proposition~\ref{prop:average}.
+Since $\Pi$ has at most three terms, there are at most two
+binomial edges or one trinomial edge. Dividing by the lowest
+power and differentiating shows that a binomial has at most
+one positive root and a trinomial at most two, counting
+multiplicities. In particular $k_0\le2$.
+
+On a sufficiently small closed interval about $u_0$,
+$B_\alpha^{(k_0)}$ has a strict constant sign. By
+\eqref{eq:edgeconv} the derivative of order $k_0$ on the left
+has the opposite sign throughout that interval. Rolle's theorem
+then bounds the number of zeros, counted with multiplicity, by
+$k_0$. At a simple root the opposite endpoint signs give
+existence, and the sign of $-B_\alpha'(u_0)$ determines the
+type since $w$ increases with $u$. The preceding subsequence
+argument excludes any other zeros for all sufficiently small $\eps$.
+\end{proof}
+
+\subsection{Consequences for extrema}
+We orient the compact curve formed by \eqref{eq:others} and
+\eqref{eq:srange} up to $d_0$ in order of increasing $e$,
+decreasing $z$ and increasing $s$. The period increases at the
+initial end and decreases at the final end. By
+Proposition~\ref{prop:count} its derivative has at most three
+zeros counted with multiplicity. If $b_0>0$, the zero of $T_w$
+at $w_{\log}$ is simple by the $C^1$ convergence in
+\eqref{eq:logprofile}. If $b_0<0$, there is no zero on this
+scale. On the algebraic scales each zero has multiplicity
+at most two by \eqref{eq:edgeconv}, and a double zero gives
+no change of sign.
+
+It follows that there are one or two maxima, all interior and
+nondegenerate. At each of them the bias is a regular coordinate
+by Proposition~\ref{prop:projection}, and
+$T_{aa}=T_{ss}/(da/ds)^2<0$. This proves the
+count in Theorem~\ref{th:main}. It also completes the proof of
+Theorem~\ref{th:lift} by Proposition~\ref{prop:limit}.
+
+If $n=0$, then $\Pi=B>0$. Only \eqref{eq:wlog} applies and
+$w_{\log}=R_\delta+O(1)$. By \eqref{eq:min},
+\[
+             (\ell-\min x)^3\sim(2d_{\log})^{3/2}
+                   =3\eps w_{\log}\sim\eps\log(1/\eps),
+\]
+proving \eqref{eq:excursion}. When there are two maxima
+the first must be \eqref{eq:wlog}. The intervening minimum
+and the second maximum must both arise from \eqref{eq:edgeconv}.

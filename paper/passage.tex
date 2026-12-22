@@ -1,0 +1,728 @@
+\section{Passage through the upper fold}\label{sec:pass}
+
+To construct the upper arcs in Lemma~\ref{lem:match} we use
+three overlapping sections. On the portions parametrized by
+the exit height at $x_e$ or by the position at $y=h$, the
+period increases with exit height. To locate the critical
+points we need a third coordinate, the depth of the leftward
+crossing of $x=\ell$. This depth also determines the limiting
+geometry at the jump.
+
+\subsection{From fold height to the right branch}
+In the box $|x-\ell|\le\rho$, $|y-h|\le\eta$ we have $q_a>0$
+for $|a|\le K\eps$. Put
+\[
+ \sigma_\eta=\eta/\delta^2,\qquad
+ \phi(u)=\frac{h-F(\ell+u)}{u^2},\quad\phi(0)=1/2,\qquad
+ Q(X)=q_a(\ell+\delta X).
+\]
+The entrance is at $v=-\sigma_\eta$, the exit at $X=\rho/\delta$.
+The equations for $X=(x-\ell)/\delta$, $v=(y-h)/\delta^2$ and
+the slow time element are
+\begin{equation}\label{eq:inner}
+ \frac{dX}{dv}=f(X,v)=\frac{N(X,v)}{Q(X)},\qquad
+ N=v+X^2\phi(\delta X),\qquad \eps\dd t=\frac{\delta^2}{Q(X)}\dd v .
+\end{equation}
+For the cubic in Corollary~\ref{cor:vdp} the numerator is
+$v+X^2/2-\delta X^3/3$ and $Q=1+a-\delta X$. Thus $v$ increases
+through the jump. In the lower chart of \eqref{eq:rays}, putting
+$u=\sqrt{h-y}$, the same cubic gives
+\[
+ \frac1u\frac{d\chi}{dt}=-1+\chi^2/2-u\chi^3/3+\chi E q_a(x)/2 .
+\]
+At $u=E=0$ the direction is from $\sqrt2$ to $-\sqrt2$ on
+the intervening equatorial arc. This fixes the signs for the
+comparison with \cite[(3.4), Fig.~3.3]{DD}.
+
+For the general equation write $\sigma=-v$ below $h$.
+Differentiating \eqref{eq:inner}, for $0\le \sigma\le \sigma_\eta$
+we have
+\begin{equation}\label{eq:convex}
+ \tfrac12\le f_{XX}\le2,\qquad
+ |f_X(X,-\sigma)-X|\le C\bigl(\delta(\sigma+X^2)+\eps |X|\bigr).
+\end{equation}
+Here $Q=1+O(\delta |X|+\eps)$ and $Q^{(j)}=O(\delta^j)$ for
+$j\ge1$. We take $\rho$, then $\eta$, sufficiently small.
+
+For bounded $z=X(0)$ let $b_\delta(z,a)$ be the value of $v$ at
+exit and $\delta^2 U_\delta(z,a)$ the slow time from $v=0$ to
+exit. In the limit write $b(z)$ for the first positive pole of
+\begin{equation}\label{eq:ric}
+                       X'=v+X^2/2,\qquad X(0)=z.
+\end{equation}
+It is finite since $X'\ge v$ for $v>0$ and $X'\ge X^2/2$
+once $X$ becomes positive there. Include the regular return by
+defining
+\begin{equation}\label{eq:exitgain}
+ D_\delta(z,a)=-\partial_z\left(
+ U_\delta(z,a)+
+ \frac{\calR(h+\delta^2 b_\delta(z,a),a)-\calR(h,a)}{\delta^2}
+                              \right).
+\end{equation}
+
+\begin{lemma}\label{lem:exit}
+On every compact $z$-interval, $b'<0$ and, uniformly in
+$|a|\le K\eps$,
+\[
+ b_\delta\to b,\quad U_\delta\to b\quad\text{in }C^3(z),
+ \qquad D_\delta\to-\Lambda b'\quad\text{in }C^2(z).
+\]
+Mixed derivatives in $(z,a)$ of $b_\delta,U_\delta$ through
+order three are bounded.
+\end{lemma}
+
+\begin{proof}
+Fix $X_1>1$ larger than all the initial values under
+consideration. Smooth dependence on compact intervals applies
+up to the transverse crossing of $X_1$. Beyond this crossing
+we use $X$ as the independent variable. The height $v$ and
+the rescaled slow time $U=\delta^{-2}\int\eps\dd t$ satisfy
+\begin{equation}\label{eq:inverse}
+                 v_X=Q/N,\qquad U_X=1/N .
+\end{equation}
+Both right sides are $O(X^{-2})$ since $v\ge0$, hence $v$
+remains bounded. The same bound holds for their derivatives
+in $(v,a)$ through order three. Gronwall's inequality bounds
+the variations, so the tails beyond $X_2\ge X_1$ contribute
+$O(1/X_2)$ with these derivatives. This holds both up to
+$\rho/\delta$ and, in the limit, up to infinity. In the limiting equation
+$Q=1$, so $U=v$ and both tend to $b(z)$ as $X\to\infty$.
+
+For $\delta=0$, let $v_1(z)$ be the height at $X_1$.
+Implicit differentiation gives
+\[
+v_1'(z)=-\partial_z X(v_1;z)/X'(v_1;z)<0,
+\]
+since the initial
+variation and the crossing speed are positive. From $X_1$ to
+infinity this derivative is multiplied by the exponential of
+a finite integral. Hence $b'<0$. Finally, $\calR_e\to-g(r)$
+at these exits by \eqref{eq:return}, giving the limit in
+\eqref{eq:exitgain}.
+\end{proof}
+
+\subsection{The leftward crossing}
+For $s>0$ prescribe $X(-s)=0$ and write $X(v;s,a)$ for the
+solution of \eqref{eq:inner}, $z_\delta(s,a)=X(0;s,a)$.
+We use the coordinate $s$ in the range
+\begin{equation}\label{eq:srange}
+                1\le s\le \sigma_\eta/4,\qquad d=\delta^2s.
+\end{equation}
+Thus $d=h-y$ at the crossing. For the solution estimates
+we also allow $0\le s<1$. The sensitivity to $s$ is
+concentrated near $v=-s$, as follows.
+
+\begin{lemma}\label{lem:cross}
+For $0\le s\le \sigma_\eta/4$ the solution exists from
+$-\sigma_\eta$ to zero and satisfies
+\begin{equation}\label{eq:barriers}
+ \begin{aligned}
+ |X(-\sigma)|&\le C\sqrt{1+\sigma}
+      &&(0\le\sigma\le\sigma_\eta),\\
+ |X(-\sigma)|&\ge c\sqrt \sigma
+      &&(2\le\sigma\le\sigma_\eta,\quad
+                             |\sigma-s|\ge1/(2\sqrt \sigma)).
+ \end{aligned}
+\end{equation}
+In \eqref{eq:srange} put $W=-\partial_s X$ at fixed $v,a$,
+$k=W(0)$. Then
+\begin{align}
+ W(v)&=\frac{s}{q_a(\ell)}
+        \exp\left(\int_{-s}^v f_X(X(u),u)\dd u\right),\label{eq:W}\\
+ W(-\sigma)&\le Cs\exp\bigl(-c|\sigma^{3/2}-s^{3/2}|\bigr),\label{eq:Wbound}\\
+ \int_{-\sigma_\eta}^0 W\dd v&\asymp\sqrt s,\qquad
+      cs e^{-C s^{3/2}}\le k\le Cs e^{-c s^{3/2}}.\label{eq:mass}
+\end{align}
+These trajectories followed by the return \eqref{eq:return}
+give upper arcs satisfying Lemma~\ref{lem:match} with label $s$.
+\end{lemma}
+
+\begin{proof}
+We estimate the orbit, the propagation of its variations and
+then the two endpoints of the upper arc.
+
+\textbf{Step 1. Bounds on the orbit.}
+Since $f(0,-\sigma)<0$ for $\sigma>0$, we have $X>0$
+backwards from the crossing ($\sigma>s$) and $X<0$ forwards
+($0<\sigma<s$). In either direction the rate of change of $|X|$
+is $(\sigma-X^2\phi(\delta X))/Q$. At $|X|=3\sqrt{1+\sigma}$
+this rate is less than $-2(1+\sigma)$ for small sections,
+so $3\sqrt{1+\sigma}$ is an upper barrier in both directions.
+We take $3\delta\sqrt{1+\sigma_\eta}<\rho$.
+
+For the lower bound in \eqref{eq:barriers}, consider the last
+interval of length $1/(2\sqrt\sigma)$ before reaching the
+specified depth $\sigma$. The depths there lie between
+$\sigma/2$ and $2\sigma$. While $|X|\le c\sqrt\sigma$, the
+rate of increase is at least $c_1\sigma$, with $c_1>2c$ for
+small $c$. Thus $|X|$ reaches the lower barrier within this
+interval if it starts below it, and cannot cross it downwards.
+The same proof applies to \eqref{eq:ric} with no upper cutoff
+on $\sigma$.
+
+\textbf{Step 2. Decay of the variation.}
+Differentiation of $X(-s;s,a)=0$ gives
+$(\partial_s X)(-s)=f(0,-s)$ and hence \eqref{eq:W}. Moving
+away from the crossing, the variational coefficient is $f_X$
+for increasing $v$ and $-f_X$ for decreasing $v$. By \eqref{eq:convex}
+and \eqref{eq:barriers} it is at most $-c\sqrt\sigma$ except
+where $\sigma<2$ or $|\sigma-s|<1/(2\sqrt\sigma)$. The integral
+of $|f_X|+\sqrt\sigma$ over these exceptions is bounded, since
+$|f_X|\le C\sqrt{1+\sigma}$ and
+$|\sigma^{3/2}-s^{3/2}|\le C$ on the second exception with
+$\sigma\ge2$. Integrating from any intermediate depth gives
+\begin{equation*}\tag{4.10a}\label{eq:propagator}
+ \exp\left(\int_{-\sigma_1}^{-\sigma} f_X(X(u),u)\dd u\right)
+ \le C\exp\left(-c|\sigma^{3/2}-\sigma_1^{3/2}|\right)
+\end{equation*}
+for $0\le\sigma\le\sigma_1\le s$ or
+$s\le\sigma_1\le\sigma\le\sigma_\eta$. Taking $\sigma_1=s$
+in this bound and using \eqref{eq:W} proves \eqref{eq:Wbound}.
+The inequality
+$|\sigma^{3/2}-s^{3/2}|\ge\sqrt s\,|\sigma-s|$ gives the upper mass bound,
+and $W\ge cs$ for $|\sigma-s|\le1/(2\sqrt s)$ gives the lower one.
+Integration of $|f_X|$ up to zero also gives the lower bound on
+$k$.
+
+\textbf{Step 3. Entrance and return.}
+The coefficients, the interval length and the data obtained by
+differentiating at $-s$ have polynomial bounds. Since the
+propagators are bounded, successive differentiation gives
+polynomial bounds on variations of every fixed order, including
+derivatives of $\log W$ by \eqref{eq:W}. At the entrance,
+$s\le\sigma_\eta/4$ and $\sigma_\eta^{3/2}=\eta^{3/2}/\eps$.
+Thus $\partial_s X(-\sigma_\eta)$ and its derivatives are
+exponentially small by \eqref{eq:Wbound}.
+On $\sigma_\eta/2\le \sigma\le \sigma_\eta$ the solution and
+$r_+(\sigma)=(M(h-\delta^2\sigma)-\ell)/\delta$ are both comparable to
+$\sqrt{\sigma_\eta}$. Their difference $E_0=X(-\sigma)-r_+(\sigma)$ satisfies
+\[
+ E_0'=-\lambda(\sigma)E_0-r_+'(\sigma),\qquad
+ \lambda\asymp\sqrt{\sigma_\eta},\quad r_+'\asymp1/\sqrt{\sigma_\eta},
+\]
+where $\lambda$ is the secant slope of $f$ in $X$. Integration up to
+$\sigma_\eta$, using the final interval of length $1/\sqrt{\sigma_\eta}$
+for a lower bound on the forcing integral, gives
+$-C/\sigma_\eta\le E_0(\sigma_\eta)\le-c/\sigma_\eta$. Hence $i\to M(y_0)$
+with $\dot x<0$. Lemma~\ref{lem:exit} and \eqref{eq:return}
+supply the estimates at $j$ and for the rest of the time.
+The upper arc remains above $y_0$ until its final crossing
+since the height change on the fast part of the jump is $O(\eps)$.
+\end{proof}
+
+\subsection{Coverage and the derivative on the other sections}
+To include orbits with a shallower crossing or none at all,
+let $z_0(s)$ be the value at zero of the solution of
+\eqref{eq:ric} prescribed by $X(-s)=0$. It decreases strictly
+for $s>0$ by \eqref{eq:W}. We supplement \eqref{eq:srange} by
+\begin{equation}\label{eq:others}
+ z_0(2)\le z=X(0)\le Z,\qquad
+             h-\eta/4\le e\le h+\beta_0\delta^2 ,
+\end{equation}
+with $\beta_0>0$ small and $Z$ large.
+
+\begin{lemma}\label{lem:charts}
+The sections \eqref{eq:others} give upper arcs satisfying
+Lemma~\ref{lem:match}. After closing,
+\begin{equation}\label{eq:signother}
+             P_z=\delta^2(\Lambda b'(z)+o(1))<0,\qquad P_e>0 .
+\end{equation}
+The three sections \eqref{eq:srange}, \eqref{eq:others} give
+overlapping regular coordinates on a smooth curve of cycles.
+They cover every sequence of pairs tending to $(0,\Gamma)$.
+\end{lemma}
+
+\begin{proof}
+We verify the two signs in the indicated order and then check
+the overlaps.
+
+\textbf{Step 1. Bounded $z$.}
+For \eqref{eq:ric} the solution starting at $z_0(2)$ crosses
+zero at $v=-2$ and is positive at $v=-3$. All solutions in the
+specified $z$-interval are bounded below by this solution on
+$[-3,0]$, and large positive $X$ decreases in backward time
+there. By continuous dependence the solutions for small
+$\delta$ remain bounded and are positive at $-3$. For
+$\sigma\ge3$ we integrate backwards with $X>0$, using the
+upper barrier $\max(C_Z,3\sqrt{1+\sigma})$.
+The lower barrier argument in Step~1 of Lemma~\ref{lem:cross}
+gives $X\ge c\sqrt\sigma$ for $\sigma\ge4$. Thus $-f_X\le
+-c'\sqrt\sigma$ there, and integration as in Step~2 gives
+\eqref{eq:propagator} for $3\le\sigma_1\le\sigma\le\sigma_\eta$.
+It follows that
+$\int_{-\sigma_\eta}^0|\partial_z X|\dd v\le C$, and
+$\partial_z X(-\sigma_\eta)$ and its derivatives are exponentially
+small. The endpoint and time estimates follow as in that lemma.
+The time before $v=0$ contributes $O(\delta^3)$ to $P_z$
+because $\partial_z g_a(x)=\delta g_a'(x)\partial_z X$ at
+fixed $a$. This gives the first sign by Lemmas~\ref{lem:exit}
+and \ref{lem:match}.
+
+\textbf{Step 2. Exits prescribed at $x_e$.}
+Let $u(y;e)=x-\ell$ along the orbit with exit height $e$.
+Starting at $u(e;e)=\rho$, we integrate backwards using
+\[
+ \eps u_y=H(u,y)=\frac{y-h+u^2\phi(u)}{q_a(\ell+u)},\qquad
+ L_0(y)=\sqrt{(h-y)_++\delta^2}.
+\]
+On $[y_0,e]$ we have $c L_0(y)\le u\le\rho$ and
+$H_u\ge c L_0(y)$. First suppose $e>h$. For
+$0\le v\le(e-h)/\delta^2\le\beta_0$ the derivative of $1/X$
+with respect to $-v$ is $(\phi(\delta X)+v/X^2)/Q$, bounded
+above and below by positive constants while $X\ge1$. Thus
+$X\ge1$ for small $\beta_0$, and $X(0)\le C/\beta_0$ when
+$e=h+\beta_0\delta^2$.
+
+For either position of the exit, on the part of the passage
+with $0\le h-y\le\delta^2$ the bound
+$du/d(h-y)\ge-Cu^2/\eps$ gives $u\ge c\delta$. For
+$h-y\ge\delta^2$, $c\sqrt{h-y}$ is a lower barrier since the
+speed there is at least $c_1(h-y)/\eps\ge c_1/\sqrt{h-y}$.
+The boundary $u=\rho$ points inwards and
+$H_u\ge c_2u-C|h-y|$, proving the stated bounds for small $\eta$.
+
+On $[y_0,h-\eta/2]$ the solution contracts backwards towards
+$U=M(y)-\ell$ by a secant estimate. In the increasing variable
+$h-y$ we have $dU/d(h-y)=-1/F'(M(y))>0$ and the contracting
+coefficient is $-H_u(U,y)<0$. Hence \eqref{eq:tube2} gives
+\[
+ i-M(y_0)=
+ \frac{\eps}{F'(M(y_0))H_u(M(y_0)-\ell,y_0)}+O(\eps^2)<0 .
+\]
+Thus $\dot x<0$ at the entrance. The initial variation
+$u_e(e)=-H(\rho,e)/\eps$ is exponentially damped at $y_0$.
+As in Lemma~\ref{lem:cross}, differentiation gives polynomial
+bounds and exponentially small derivatives involving $e$ at
+the entrance. At the other endpoint we use \eqref{eq:return}.
+
+To differentiate the time at fixed $a$, set $V=u_e+u_y$.
+Differentiating $u(e;e)=\rho$ gives $V(e)=0$. Since
+$\eps V_y=H_uV+H_y$, we obtain
+\[
+ |V(y)|\le\frac C\eps\int_y^e
+ \exp\left(-\frac c\eps\int_y^w L_0(r)\dd r\right)\dd w
+ \le C'/L_0(y).
+\]
+Indeed the average of $L_0$ on $[y,w]$ is at least a fixed
+multiple of $L_0(y)$ by considering the first half when
+$h-y\ge2\beta_0\delta^2$ and using $L_0\ge\delta$ otherwise.
+Writing $u_e=V-u_y$ and integrating $g_a'u_y$ cancels the
+term at the moving upper limit. Thus
+\[
+ \partial_e\int_{y_0}^e g_a(\ell+u)\dd y
+   =g_a(i)+\int_{y_0}^e g_a'(\ell+u)V\dd y
+   =g_a(i)+O(\sqrt\eta+\delta).
+\]
+For small $\eta$ both this derivative and $\calR_e$ are
+bounded below by positive constants. Hence $P_e>0$ even after
+the exponentially small correction in Lemma~\ref{lem:match}.
+
+For pairs approaching $(0,\Gamma)$ on this section we also
+have $dP/de\to\Lambda$. Indeed $e\to h$, so at fixed $\rho$
+we can use any sufficiently small fixed $\eta$ for the same
+orbits. The bound on $V$ has a constant independent of $\eta$.
+For each such $\eta$, $i\to M(h-\eta)$ and $\calR_e\to-g(r)$
+by \eqref{eq:return}. Thus
+\[
+ \limsup_{\eps\to0}|dP/de-\Lambda|
+       \le |g(M(h-\eta))-g(\ell)|+C\sqrt\eta .
+\]
+Letting $\eta\downarrow0$ proves the limit.
+
+\textbf{Step 3. Completeness and regularity.}
+For any sequence approaching $(0,\Gamma)$ we have $e\to h$
+and $|a|\le K\eps$ by Lemma~\ref{lem:match}. From entrance
+to exit the trajectory stays in the box by monotonicity of $x$
+on either side of its minimum. The $e$-section covers the
+sequence whenever $e\le h+\beta_0\delta^2$ for small $\eps$.
+
+If $e>h+\beta_0\delta^2$, the trajectory passes $v=0$. For
+$z>0$, integration of $X'\ge cX^2$ up to exit gives
+$z\le C/\beta_0$. We take $Z$ larger than this bound and the
+one in Step~2. For $z<0$ there has been a leftward crossing
+of $\ell$, with $d\to0$ since $\Gamma$ meets $x=\ell$ only
+at $h$. If $s<1$, then $z\ge z_0(1)+o(1)>z_0(2)$ by continuous
+dependence, so \eqref{eq:others} applies. For $s\ge1$ we use
+\eqref{eq:srange}.
+
+At $e=h+\beta_0\delta^2$ we are inside the $z$-interval, and
+at $z=z_0(2)$ the leftward crossing persists with $1<s<3$.
+No $s\ge3$ can return to the $z$-interval since at fixed $a$
+we have $z_\delta(s,a)\le z_\delta(3,a)<z_0(2)$ by
+\eqref{eq:W} and continuous dependence. The descriptions agree
+on overlaps by uniqueness of the flow and of the match.
+On the bounded $z$-interval we differentiate
+$e=h+\delta^2 b_\delta(z,a(z))$ along the closed family.
+By Lemmas~\ref{lem:match} and \ref{lem:exit}, $a'(z)$ is
+exponentially small and
+\[
+ \frac{de}{dz}=\delta^2\bigl(\partial_z b_\delta+
+          \partial_a b_\delta\,a'(z)\bigr)
+       =\delta^2\bigl(b'(z)+o(1)\bigr)<0 .
+\]
+Since $b'$ is bounded away from zero, \eqref{eq:signother} gives
+\[
+ \frac{dP}{de}=\frac{P_z}{de/dz}
+   =\frac{\Lambda b'(z)+o(1)}{b'(z)+o(1)}\longrightarrow\Lambda .
+\]
+On bounded $s$-intervals in \eqref{eq:srange} we have
+$dz/ds=-k+O(e^{-c/\eps})$ by \eqref{eq:W} and
+Lemma~\ref{lem:match}, with $k$ bounded away from zero.
+Thus the intervals join in the order of increasing $e$,
+decreasing $z$ and increasing $s$. Each section point with its bias
+determines the whole cycle and the indicated crossing is unique.
+\end{proof}
+
+\subsection{The limit on the exceptional hemisphere}\label{sec:hemisphere}
+We now show that a critical orbit must cross $\ell$ far below
+$h$ in the rescaled variables. To compute the total derivative
+$P_s$ along the curve of cycles, we may differentiate at fixed $a$
+and evaluate at the closing bias up to an exponentially small
+error. By \eqref{eq:exitgain},
+\eqref{eq:W} and Lemma~\ref{lem:match} this gives
+\begin{equation}\label{eq:Ps}
+ \delta^{-2}P_s=kD_\delta(z_\delta,a)
+          -\delta\int_{-\sigma_\eta}^0 g_a'(\ell+\delta X) W\dd v
+          +O(e^{-c/\eps}).
+\end{equation}
+Here $W$ is the partial variation at fixed $a$. The factor $k$
+in the exit term comes from $\partial_s z_\delta=-k$.
+The error admits two more $s$ derivatives with the same bound
+after decreasing $c$. On bounded $s$-intervals of
+\eqref{eq:srange}, $kD_\delta$ is bounded below by a positive
+constant by Lemmas~\ref{lem:exit} and \ref{lem:cross}, whereas
+the integral is $O(\sqrt s)$. Hence $P_s>0$ there. Since
+$dz/ds=-k+O(e^{-c/\eps})$,
+Lemma~\ref{lem:exit} gives, on these same intervals,
+\[
+ \frac{de}{ds}=\delta^2\bigl(-k b'(z_\delta)+o(1)\bigr)>0,\qquad
+ \frac{dP}{de}=\frac{P_s}{de/ds}
+  =\frac{-\Lambda k b'(z_\delta)+o(1)}{-k b'(z_\delta)+o(1)}
+  \longrightarrow\Lambda .
+\]
+Combining this limit with Steps~2 and~3 of the proof of
+Lemma~\ref{lem:charts}, we obtain
+\begin{equation*}\tag{4.13a}\label{eq:exitlimit}
+                  \frac{dP}{de}\longrightarrow\Lambda
+\end{equation*}
+along every sequence approaching $(0,\Gamma)$ on either
+section in \eqref{eq:others} or on \eqref{eq:srange} with
+bounded $s$.
+
+By Lemma~\ref{lem:charts}, \eqref{eq:signother} and the sign
+of $P_s$ for bounded $s$, every critical sequence approaching
+$(0,\Gamma)$ must eventually lie in \eqref{eq:srange} with
+\begin{equation}\label{eq:escape}
+                   s\to\infty,\qquad d=\delta^2s\to0.
+\end{equation}
+For any sequence on the closed family in \eqref{eq:srange},
+even with bounded $s$, we have
+\begin{equation*}\tag{4.14a}\label{eq:approach}
+              d\to0\quad\Longrightarrow\quad(a,\calO)\to(0,\Gamma).
+\end{equation*}
+Indeed $a=O(\eps)$ by Lemma~\ref{lem:match}. By \eqref{eq:barriers}
+the excursion to the left is at most $C\delta\sqrt{1+s}$,
+and the exit tends to $h$ by Lemma~\ref{lem:exit}.
+On every fixed closed interval of heights in $[y_0,h)$ the
+backwards contraction towards $M$ used in Lemma~\ref{lem:cross}
+gives uniform convergence. The lower arc converges by
+\eqref{eq:tube} and \eqref{eq:gauss}. The rightward arc
+covers the limiting jump and returns along $R$ by \eqref{eq:return}
+and its proof.
+
+We prove the geometric assertion of Theorem~\ref{th:lift} for
+every sequence satisfying \eqref{eq:escape}. The uniform
+localization of all critical points in a fixed neighborhood will
+follow in Section~\ref{sec:count}.
+
+\begin{proposition}\label{prop:limit}
+Under \eqref{eq:escape} the lifted orbits converge to the set in
+Theorem~\ref{th:lift}, and
+\begin{equation}\label{eq:min}
+                       \ell-\min x\sim\sqrt{2d}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first identify the limiting orbit at bounded rescaled
+heights. We then follow the moving crossing to the equator
+and check that these two limits account for every direction.
+
+\textbf{Step 1. The interior orbit.}
+On compact $v$-intervals up to zero, \eqref{eq:barriers} and
+\eqref{eq:inner} give compactness. Every limit solves
+\eqref{eq:ric} and satisfies
+$-C\sqrt\sigma\le X(-\sigma)\le-c\sqrt\sigma$ for $\sigma\ge2$.
+For two such solutions $X_1,X_2$ the difference satisfies
+$(X_1-X_2)'=\tfrac12(X_1+X_2)(X_1-X_2)$. Integrating from
+$-\sigma$ to zero gives
+$|X_1(0)-X_2(0)|\le C\sqrt\sigma\,e^{-c\sigma^{3/2}}$.
+Letting $\sigma\to\infty$ proves uniqueness.
+In the coordinates $x_2=2^{-2/3}X$, $y_2=-2^{-1/3}v$ of
+\cite[(2.16), Proposition~2.3]{KSfold}, this is the orbit
+of $dx_2/dy_2=y_2-x_2^2$ asymptotic to the left branch of
+$y_2=x_2^2$.
+
+To identify the exit, put $\xi=-2^{-1/3}v$. The substitution
+$X=2^{2/3}p'(\xi)/p(\xi)$ gives $p''=\xi p$. The decaying
+Airy solution has the required bounds at $+\infty$, and its
+first zero as $\xi$ decreases is
+$\alpha_1$ \cite[\S\S9.7(ii), 9.9(i)]{DLMF}. Thus the limit
+is \eqref{eq:airy}, with $z_*:=X_*(0)$ and $b(z_*)=b_*$.
+The convergence extends to compact subintervals of $(-\infty,b_*)$.
+Applying Lemma~\ref{lem:exit} to the convergent initial values
+now gives the limit of the rescaled exit height,
+\begin{equation}\label{eq:zstar}
+ z_\delta\to z_*,\qquad
+ \frac{e-h}{\delta^2}=b_\delta(z_\delta,a)\longrightarrow b(z_*)=b_* .
+\end{equation}
+
+\textbf{Step 2. The equatorial arc.}
+The crossing $X(-s)=0$ recedes to $v=-\infty$, outside
+every compact interval used in Step~1. To follow it, set
+\begin{equation}\label{eq:theta}
+ \theta=\sqrt s(v+s),\qquad Y(\theta)=X(v)/\sqrt s,\qquad
+ \tau=s^{-3/2}=\eps/d^{3/2}.
+\end{equation}
+In particular $\delta\sqrt s=\sqrt d$ and
+$v=-s(1-\tau\theta)$. By \eqref{eq:inner} and continuous
+dependence,
+\begin{align}
+ Y_\theta&=\mathcal F(Y,\theta):=
+ \frac{-1+\tau\theta+Y^2\phi(\sqrt d\,Y)}{q_a(\ell+\sqrt d\,Y)},
+               \qquad Y(0)=0,\label{eq:Y}\\
+ Y(\theta)&\longrightarrow -\sqrt2\tanh(\theta/\sqrt2)
+                      \quad\text{on compact intervals}.\label{eq:tanh}
+\end{align}
+Indeed, the limiting equation is $Y_\theta=Y^2/2-1$ with
+$Y(0)=0$. In the coordinates of \eqref{eq:rays},
+\[
+ \chi=\frac{Y}{\sqrt{1-\tau\theta}},\qquad
+ E=\frac{\tau}{(1-\tau\theta)^{3/2}}.
+\]
+For each fixed $\theta$, $E\to0$ and
+$\chi\to-\sqrt2\tanh(\theta/\sqrt2)$. As $\theta$ increases
+over the real line, these limits trace the open equatorial arc
+from $\sqrt2$ to $-\sqrt2$. Both endpoints belong to the limit
+by closure.
+
+\textbf{Step 3. Exhaustion of the directions.}
+Consider any sequence of points on the cycles tending to the
+jump. They eventually lie on the passage through the box.
+Since the rescaled exit height tends to $b_*$, we need only
+consider $\sigma=-v\to\infty$ and bounded $v$, after passage
+to a subsequence.
+
+If $\sigma\to\infty$, then $\sigma/\sigma_\eta\to0$.
+For bounded $\sqrt\sigma(s-\sigma)$ we have $s/\sigma\to1$,
+so $\theta$ stays bounded and \eqref{eq:tanh} applies.
+Otherwise we pass to a subsequence with
+$\sqrt\sigma(s-\sigma)\to\pm\infty$ and center
+\eqref{eq:theta} at $\sigma$ in place of $s$. The crossing
+now has coordinate $\sqrt\sigma(\sigma-s)$ and escapes every
+compact interval. Since both ends of the rescaled interval
+recede to infinity in opposite directions, every limit is an
+entire solution of $Y_\theta=Y^2/2-1$. It is bounded by
+\eqref{eq:barriers} and has one sign. The only such solutions
+are the constants $\pm\sqrt2$.
+
+For bounded $v$ we may assume $v$ converges. If the limit is
+less than $b_*$, Step~1 gives \eqref{eq:airy}, whose incoming
+direction is $-\sqrt2$ by the Airy asymptotics. The only other
+possible limit is $b_*$ by \eqref{eq:zstar}. In this case
+$X\to+\infty$, since $X$ increases for $v>0$ and $X_*$ has a
+pole at $b_*$. The resulting direction is horizontal to the
+right. It is attained, for example, at $X=\delta^{-1/2}$ on
+departure.
+
+At the minimum of $x$ we have $N=0$ with $0\le\sigma\le s$,
+so $|X|\le(1+o(1))\sqrt{2s}$. Conversely, by \eqref{eq:tanh}
+we have $\liminf(\ell-\min x)/\sqrt{2d}\ge\tanh(\theta/\sqrt2)$
+for every fixed $\theta>0$. Letting $\theta\to\infty$ proves
+\eqref{eq:min}.
+\end{proof}
+
+In particular, suppose that a sequence approaching $(0,\Gamma)$
+has a limiting passage from $M$ directly through the interior
+of the hemisphere to $+x$. On the crossing section we must
+have bounded $s$. Otherwise a subsequence would satisfy
+\eqref{eq:escape} and hence contain the equatorial arc in its
+limit by Proposition~\ref{prop:limit}. Thus \eqref{eq:exitlimit}
+applies and $dP/de\to\Lambda$, with $\Lambda=3$ for van der Pol.
+
+\subsection{The time and the projection to the bias}
+To use the bias as a coordinate at a critical period, we
+establish hyperbolicity there. We estimate the same integral
+with two weights. With weight $1$ it gives the slow period to
+logarithmic accuracy at the actual value $z_\delta$. With
+weight $F'$ it gives $-\eps\log\mu$, where $\mu$ is the
+nontrivial Floquet multiplier. We retain the first corrections
+in case the limiting integral vanishes.
+
+For a smooth weight $\omega$ put $V_\omega=\omega g$ and extend
+$1/p_0=F'/\psi$ by zero at $\ell$. Define the signed integrals
+and the change per unit exit height by
+\[
+ \begin{split}
+ P_0^\omega&=\int_\ell^r\frac{\omega(x)}{p_0(x)}\dd x,\qquad
+ \Lambda_\omega=V_\omega(\ell)-V_\omega(r),\\
+ \Delta_\omega(\lambda)&=\int_\lambda^h
+       \bigl(V_\omega(M(y))-V_\omega(L(y))\bigr)\dd y .
+ \end{split}
+\]
+For $\omega=1$ these quantities are $P_0,\Lambda,\Delta$.
+The following estimate uses $R_\delta=\log(1/\delta)$.
+
+\begin{lemma}\label{lem:weighted}
+Uniformly in \eqref{eq:srange} on the closed cycles,
+\begin{align}
+ \eps\oint\omega(x)\dd t
+ &=P_0^\omega-\Delta_\omega(h-d)+\delta^2\Lambda_\omega b(z_\delta)
+       \notag\\
+ &\quad+\eps\bigl(V_\omega'(\ell)+K_f\Lambda_\omega\bigr)R_\delta
+             +O(\eps).\label{eq:weighted}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We compute the two logarithmic contributions on opposite sides
+of $v=0$.
+
+\textbf{Step 1. Approach to fold height.}
+For $\sigma\ge1$ let $r_\pm(\sigma)$ be the positive and negative roots
+of $N(X,-\sigma)=0$. Use $r_+$ for $\sigma>s$ and $r_-$ for $\sigma<s$.
+By \eqref{eq:signed}, $\zeta(\ell+\delta r_\pm)=\pm\delta\sqrt{2\sigma}$.
+Hence for $1\le\sigma\le\sigma_\eta$ we have
+\[
+ r_\pm=\pm\sqrt{2\sigma}+O(\delta \sigma),\qquad
+ r_\pm'=\pm1/\sqrt{2\sigma}+O(\delta).
+\]
+By \eqref{eq:convex}, $f_X(r_\pm,-\sigma)=\pm\sqrt{2\sigma}
++O(\delta\sigma)$. Since $r_\pm'$ and $f_X(r_\pm,-\sigma)$
+change sign together, the same displacement cancels the
+leading residual on both branches. For $Z=r_\pm-1/(2\sigma)$,
+\[
+ Z'+f(Z,-\sigma)
+ =r_\pm'-\frac{f_X(r_\pm,-\sigma)}{2\sigma}
+               +O(\sigma^{-2})=O(\delta+\sigma^{-2}).
+\]
+The secant coefficient from
+$X(-\sigma)$ to $Z$ has the sign of $r_\pm$ and modulus at least
+$c\sqrt \sigma$ for $\sigma\ge \sigma_0$ large. Indeed $X(-\sigma)$ has that sign
+or is zero, $|Z|\ge c_1\sqrt \sigma$, $|f_X(0,-\sigma)|\le C\delta \sigma$
+and $f_{XX}\ge1/2$. For $\sigma>s$ we integrate in increasing
+$\sigma$ with $X>0$, and for $\sigma<s$ in decreasing $\sigma$
+with $X<0$. In each direction the secant propagator satisfies
+the bound in \eqref{eq:propagator} by integration of the
+coefficient. Its integral from any initial depth
+$\sigma_1\ge\sigma_0$ on that side is at most $C/\sqrt{\sigma_1}$.
+On each nonempty interval we start at $\sigma_1=s$ if
+$s\ge\sigma_0$ and at $\sigma_1=\sigma_0$ otherwise. The
+initial error $O(\sqrt{\sigma_1})$ thus contributes $O(1)$
+to the integrated error. For the residual we interchange
+the order of integration and apply the same propagator bound
+starting at each depth $\sigma$. This gives
+\begin{equation}\label{eq:tracking}
+ \int_{1}^{\sigma_\eta}|X(-\sigma)-r_\pm(\sigma)+1/(2\sigma)|\dd \sigma
+ \le C+C\int_{\sigma_0}^{\sigma_\eta}(\delta+\sigma^{-2})\frac{\dd \sigma}{\sqrt \sigma}
+ \le C'.
+\end{equation}
+For bounded $\sigma$ we used \eqref{eq:barriers}. Replacing
+$a$ by zero in the density costs $O(\eps)$ in slow time.
+Relative to following $M$ up to $h-d$ and $L$ thereafter,
+the correction is
+\[
+ \eps\int_1^{\sigma_\eta}
+ (V_\omega'(\ell)+O(\delta\sqrt \sigma))(X(-\sigma)-r_\pm(\sigma))\dd \sigma+O(\eps)
+     =-\eps V_\omega'(\ell) R_\delta+O(\eps)
+\]
+by \eqref{eq:tracking}, since
+$\tfrac12\log\sigma_\eta=R_\delta+O(1)$.
+
+\textbf{Step 2. Departure and return.}
+We compare the actual trajectory with the solution of
+\eqref{eq:ric} starting at the same $z=z_\delta$. Up to a fixed
+large $X_1$ the errors in $v$ and in the weighted slow time
+divided by $\delta^2$ are $O(\delta)$ by smooth dependence.
+Beyond $X_1$ write $v_\delta(X),v_0(X)$ for the inverse heights.
+By \eqref{eq:inverse} the derivatives in $X$ of the height and
+rescaled weighted time both have the form $A/N$, with $A=q_a$
+and $A=\omega$, respectively. Denote the value and $x$ derivative
+of $A$ at $\ell$ for $a=0$ by $A_f,A'_f$. In both cases,
+\begin{align}
+ \frac{A(\ell+\delta X)}{N(X,v_\delta)}
+       -\frac{A_f}{v_0+X^2/2}
+ &=\frac{\delta}{X}(2A'_f-4A_f\phi'(0))\notag\\
+ &\quad +O\left(\delta^2+\frac{\delta}{X^3}
+                   +\frac{|v_\delta-v_0|}{X^4}\right).\label{eq:tail}
+\end{align}
+This follows by Taylor expansion at fixed height, then changing
+the height, using $v_\delta,v_0=O(1)$ and $|a|\le K\eps$.
+For $A=q_a$, Gronwall's inequality gives
+$|v_\delta-v_0|\le C\delta(1+\log X)$. Thus the error in
+\eqref{eq:tail} integrates to $O(\delta)$ up to $\rho/\delta$
+in both cases. The omitted limiting tail costs $O(\delta)$ too.
+Since $\phi'(0)=-F'''(\ell)/6$, we get
+\[
+ \begin{split}
+ e-h&=\delta^2 b(z)+\eps K_f R_\delta+O(\eps),\\
+ \eps\int_{v=0}^{\rm exit}\omega\dd t
+ &=\delta^2\omega(\ell)b(z)+
+   \eps\bigl(2V_\omega'(\ell)+K_f\omega(\ell)\bigr)R_\delta+O(\eps).
+ \end{split}
+\]
+By \eqref{eq:return} the change in the regular return relative
+to starting at $h$ is $-V_\omega(r)(e-h)+O(\eps)$, since
+$(e-h)^2=O(\delta^4)$. Together with Step~1 the coefficient
+of $\eps R_\delta$ is therefore
+\[
+ -V_\omega'(\ell)+2V_\omega'(\ell)
+       +K_f\bigl(\omega(\ell)-V_\omega(r)\bigr)
+ =V_\omega'(\ell)+K_f\Lambda_\omega .
+\]
+Adding the lower arc from \eqref{eq:lower} gives \eqref{eq:weighted}.
+\end{proof}
+
+We now show why no hypothesis about the sign of the limiting
+divergence integral is needed at a critical period.
+
+\begin{proposition}\label{prop:projection}
+Along \eqref{eq:escape} the cycles are eventually hyperbolic and
+$da/ds\ne0$. They are attracting if $P_0^{F'}\ge0$ and repelling
+if $P_0^{F'}<0$.
+\end{proposition}
+
+\begin{proof}
+By the planar variational equation the nontrivial multiplier
+is $\mu=\exp(-\oint F'\dd t)$. Thus the left side of
+\eqref{eq:weighted} for $\omega=F'$ is $-\eps\log\mu$.
+If $P_0^{F'}\ne0$, then $-\log\mu$ has the sign of $P_0^{F'}$
+for small $\eps$.
+
+Suppose $P_0^{F'}=0$. For small $d>0$ we have
+$\Delta_{F'}(h-d)<0$, since $F'$ is negative on $M$ and
+positive on $L$. Also $\Lambda_{F'}=-F'(r)g(r)>0$. Hence
+both $-\Delta_{F'}(h-d)$ and $\delta^2\Lambda_{F'} b(z_\delta)$
+are positive. By \eqref{eq:zstar} the latter has order $\delta^2$,
+which dominates the logarithmic term and the error. Thus
+$\mu<1$ also when the leading integral vanishes.
+
+To see the projection directly, write $y_L,y_R$ for the heights
+at $x=0$ obtained backwards and forwards from $X(-s)=0$,
+respectively, at fixed $a$. At the crossing the determinant of
+the vector field and the $s$ variation $(0,-\delta^2)$ equals
+$\delta^4s$. The determinant evolves by the divergence.
+Differentiating the hitting time adds only a multiple of the
+field to the second column. Thus at $x=0$ the determinant is
+$\dot x\,\partial_s y_L$ or $\dot x\,\partial_s y_R$.
+At the match $\dot x=-\eps p(0)<0$, and the two passages
+differ by one full period. Hence $\partial_s y_L<0$ and
+$\partial_s y_R=\mu\,\partial_s y_L$.
+Differentiating $y_L-y_R=-\eps\Phi$ at fixed $a$ gives
+$-\eps\Phi_s=(1-\mu)\partial_s y_L$. Along the closed family
+$\Phi_s+\Phi_a\,da/ds=0$, so by \eqref{eq:phia}
+\[
+                \frac{da}{ds}=\frac{(1-\mu)\partial_s y_L}
+                                           {\eps\Phi_a}\ne0 .
+\]
+\end{proof}

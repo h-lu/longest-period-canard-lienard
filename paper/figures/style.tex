@@ -1,0 +1,17 @@
+% Shared styles for the diagrams. Distinctions also use dashes or symbols.
+\definecolor{passage}{RGB}{0,90,158}
+\definecolor{contrast}{RGB}{183,66,19}
+\definecolor{context}{RGB}{119,127,135}
+\definecolor{guide}{RGB}{133,143,151}
+\tikzset{
+  route/.style={draw=passage,line width=1.2pt,line cap=round,line join=round},
+  alternate/.style={draw=contrast,line width=1.1pt,dash pattern=on 3.2pt off 2pt},
+  critical/.style={draw=context,line width=.68pt},
+  axis/.style={draw=context,line width=.46pt,-{Stealth[length=3.7pt]}},
+  level/.style={draw=guide,line width=.52pt,dash pattern=on 2.2pt off 1.9pt},
+  direction/.style={postaction={decorate},decoration={markings,
+      mark=at position #1 with {\arrow{Stealth[length=5.5pt,width=5.1pt]}}}},
+  landmark/.style={circle,inner sep=1.35pt,fill=black},
+  panel/.style={font=\small\sffamily,align=center,inner sep=1pt},
+  marklabel/.style={font=\small,inner sep=1.7pt}
+}

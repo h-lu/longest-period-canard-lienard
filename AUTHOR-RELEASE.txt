@@ -1,0 +1,1 @@
+44-page G3-PASS frozen manuscript preserved. Author/date/AI statement and A4 spacing only; one formula changed to display layout, with mathematical tokens unchanged. Build: cd paper; latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex.

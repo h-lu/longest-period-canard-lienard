@@ -1,0 +1,70 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=25mm,right=25mm,top=27mm,bottom=27mm,includeheadfoot]{geometry}
+% Avoid a directory-dependent file identifier in reproducible pdfTeX builds.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\input{figures/style}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Haibo Lu},pdftitle={The longest-period canard in Li\'enard systems with an additive bias}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Bi}{\operatorname{Bi}}
+\newcommand{\dd}{\,d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calA}{\mathcal A}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\title[The longest-period canard in Li\'enard systems]{The longest-period canard in Li\'enard systems with an additive bias}
+\author{Haibo Lu}
+\thanks{Shanghai Institute of Technology, Shanghai, China. Email: \href{mailto:luhaibo1985@gmail.com}{luhaibo1985@gmail.com}.}
+\date{December 22, 2026}
+\begin{document}
+\begin{abstract}
+Which van der Pol cycle takes longest as the bias varies over
+the symmetry half-line $a\ge-1/2$?
+For every sufficiently small time-scale ratio $\eps>0$, we prove
+that a unique pair of bias and cycle attains the maximum.
+The planar limit follows the repelling branch to the upper fold,
+as conjectured by De Maesschalck and Desroches. After blow-up,
+we find an equatorial arc followed by the attracting Airy solution
+in place of the predicted direct passage.
+For a class of smooth Li\'enard systems with two quadratic folds
+and additive bias, we give a finite-order sign condition on slow
+travel times. For all sufficiently small $\eps>0$ this
+condition yields one or two local period maxima near the
+transition from headless canards to canards with a head. We
+prove that two such peaks differ in height, realize both
+orderings with polynomials and give integral tests for global
+uniqueness on a prescribed bias interval.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{results}
+\input{competitors}
+\input{closing}
+\input{passage}
+\input{variation}
+\input{count}
+\input{ordering}
+\input{applications}
+\section*{Declaration of AI use}
+OpenAI GPT-6.3 Astra, accessed through Codex, was used to assist in
+developing mathematical arguments, checking symbolic calculations,
+drafting and revising the manuscript, and reviewing the proofs and
+reproducibility materials. The author takes responsibility for the
+mathematical conclusions and the final content of the manuscript.
+
+\input{references}
+\end{document}

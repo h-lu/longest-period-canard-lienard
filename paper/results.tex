@@ -1,0 +1,271 @@
+\section{The Li\'enard family and the main results}\label{sec:results}
+
+We use the slow speed near the folds to bound the number of
+critical periods. To exclude competitors away from $\Gamma$
+we compare travel times over whole slow arcs.
+
+\subsection{Travel times on the three branches}
+We consider the family
+\begin{equation}\label{eq:system}
+ \dot x=y-F(x),\qquad \dot y=\eps q_a(x),\qquad
+ q_a(x)=a-\psi(x),\quad \eps>0 .
+\end{equation}
+Thus $\ddot x+F'(x)\dot x+\eps(\psi(x)-a)=0$.
+For fixed $\eps$ we compare pairs $(a,\calO)$ with $\calO$ a
+nonconstant periodic orbit at $a$, identifying time translates.
+We write $T$ for the least positive period and $P=\eps T$.
+On each part of the orbit
+where $q_a\ne0$ we integrate the signed density $g_a$ in the
+direction of motion,
+\[
+           \eps\dd t=g_a(x)\dd y,\qquad g_a=1/q_a,\quad g=g_0 .
+\]
+
+Fix smooth $F,\psi$ on $\mathbb R$ and a bias interval
+$I=[a_-,a_+]$ with $a_-<0<a_+$, all independent of $\eps$.
+We impose the following conditions.
+\begin{itemize}
+\item[\textup{(H1)}] The only critical points of $F$ are a nondegenerate maximum
+at $\ell<0$ and a nondegenerate minimum at $0$. We have
+$F(0)=0$, $F(\ell)=h>0$ and $F(x)\to\pm\infty$ as $x\to\pm\infty$,
+respectively.
+\item[\textup{(H2)}] We have $\psi(0)=0$. For every $a\in I$ the equation
+$\psi(x)=a$ has just one root $x_a$, with $x_a>\ell$ and
+$\psi'(x_a)>0$.
+\end{itemize}
+In particular $x_0=0$, $dx_a/da>0$ and $q_a(x)$ has the sign
+of $x_a-x$. We use units in which
+\begin{equation}\label{eq:normal}
+                 -F''(\ell)=q_0(\ell)=1 .
+\end{equation}
+For unnormalized data put $H_0=-F''(\ell)$, $Q=q_0(\ell)$,
+$l=(Q/H_0^2)^{1/3}$ and $m_0=H_0l^2$. Substitution of
+$x=l\hat x$, $y=m_0\hat y$, $t=(l/m_0)\hat t$ gives
+\eqref{eq:system} with $\hat F=F(l\hat x)/m_0$,
+$\hat\psi=\psi(l\hat x)/Q$, $\hat a=a/Q$ and the same $\eps$.
+This multiplies all periods by the same positive factor $m_0/l$.
+
+Denote the inverse branches of $F$ over $[0,h]$ by $L\le M\le R$.
+Away from the folds the outer branches attract and the middle
+one repels in the fast direction. As in Figure~\ref{fig:routes},
+set $r=R(h)$ and write
+\begin{equation}\label{eq:Gamma}
+ \Gamma=\{(x,F(x)):\ell\le x\le r\}
+             \ \cup\ ([\ell,r]\times\{h\}).
+\end{equation}
+Let $P_0$ be the slow period of $\Gamma$. At zero bias,
+write $\Delta(\lambda)$ for the time lost by switching from
+$M$ to $L$ at height $\lambda$, with a negative value denoting
+a gain. For $a\le0$ let $P_{\rm rel}(a)$ be the time for the
+ascent along $L$ and descent along $R$. Since $g_a(R(y))<0$
+for $a\le0$ and $y>0$, we have
+\begin{align}
+ P_0&=\int_0^h\bigl(g(M(y))-g(R(y))\bigr)\dd y,\label{eq:P0}\\
+ \Delta(\lambda)&=\int_\lambda^h\bigl(g(M(y))-g(L(y))\bigr)\dd y,
+                  \qquad 0\le\lambda\le h,\label{eq:gap}\\
+ P_{\rm rel}(a)&=\int_0^h
+     \bigl(g_a(L(y))-g_a(R(y))\bigr)\dd y,\qquad a_-\le a\le0 .
+ \label{eq:rel}
+\end{align}
+The singularities at zero are at most of order $y^{-1/2}$.
+For a headless path we replace $h$ by $\lambda<h$ in
+\eqref{eq:P0}. The integrand is positive, so this path takes
+less time than $\Gamma$. For the other paths we require
+\begin{equation}\label{eq:gaps}
+       \Delta(\lambda)>0\quad(0\le\lambda<h),\qquad
+                           P_{\rm rel}(a_-)<P_0 .
+\end{equation}
+
+At $\lambda=0$ the first test gives
+$P_{\rm rel}(0)=P_0-\Delta(0)<P_0$. By convexity of
+$P_{\rm rel}$ on $[a_-,0]$ it suffices to check the other
+endpoint. In Proposition~\ref{prop:gap} we use these comparisons
+to bound $P$ strictly below $P_0$ outside any fixed neighborhood
+of $(0,\Gamma)$. This requires uniform control of the time near
+the equilibrium, where $g_a$ is singular.
+
+\subsection{Critical periods near the transitory cycle}
+For the local comparison we need the rate at which the time
+densities on $M$ and $L$ approach each other. We divide their
+difference by the horizontal distance between the branches.
+Suppose this quotient has finite order $n\ge0$ at the upper
+fold. Thus for $D\downarrow0$ and some $B\ne0$,
+\begin{equation}\label{eq:finite}
+ \frac{g(M(h-D))-g(L(h-D))}{M(h-D)-L(h-D)}
+       = B D^n+O(D^{n+1}).
+\end{equation}
+The quotient is smooth up to $D=0$. Indeed, in the local coordinate
+\begin{equation*}\tag{1.8a}\label{eq:signed}
+             \zeta(x)=\sgn(x-\ell)\sqrt{2(h-F(x))}
+\end{equation*}
+the roots $M(h-D),L(h-D)$ correspond to $+\sqrt{2D},-\sqrt{2D}$,
+respectively, so the quotient is smooth and even in $\sqrt D$.
+Taylor expansion with derivatives to arbitrary order gives
+smoothness in $D$. Under \eqref{eq:gaps} we have $B>0$, since
+$B<0$ would give $\Delta(\lambda)<0$ just below $h$.
+
+If $F,\psi$ are real analytic on a neighborhood of $[L(0),0]$,
+then \eqref{eq:finite} holds automatically. Indeed, if all
+derivatives vanished, the analytic quotient would vanish
+identically near zero. The identity
+$\psi(x)=\psi(L(F(x)))$ would hold for $x$ just to the right
+of $\ell$, hence on $(\ell,0)$ by analytic continuation.
+This is impossible since $\psi(0)=0$ and $\psi(L(0))<0$.
+
+We call a pair $(a,\calO)$ critical if $T$ is stationary there
+along the curve of pairs at fixed $\eps$. We count critical
+periods at their respective pairs, with multiplicity given by
+the order of vanishing of $dT/d\xi$ in a regular coordinate $\xi$
+on the curve. For the period expansion recall $\delta=\eps^{1/3}$
+and set
+\begin{equation}\label{eq:coeff}
+ G=g'(\ell),\quad \Lambda=g(\ell)-g(r)>0,\quad
+ K_f=2\bigl(F'''(\ell)/3-\psi'(\ell)\bigr).
+\end{equation}
+Let $\alpha_1$ be the largest zero of the Airy function $\Ai$
+and $b_*=-2^{1/3}\alpha_1$. We first give the local bound and
+sufficient conditions for the highest peak to be global.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:system} assume \textup{(H1)}, \textup{(H2)},
+\eqref{eq:normal} and \eqref{eq:finite} with $B>0$. In a fixed
+neighborhood of $(0,\Gamma)$, for every sufficiently small $\eps>0$,
+all pairs lie on a single smooth curve. In this neighborhood
+$T$ has at most three critical periods counted with multiplicities
+and at most two local maxima. Each local maximum occurs on a
+hyperbolic cycle and satisfies $T_a=0$, $T_{aa}<0$ on its
+continuation.
+Exactly one pair in the neighborhood attains the largest period
+there. Under \eqref{eq:gaps} this pair uniquely maximizes $T$
+among all periodic orbits for $a\in I$.
+
+All the critical pairs in the neighborhood converge to $(0,\Gamma)$
+as $\eps\downarrow0$. At each of them
+\begin{equation}\label{eq:time}
+ T=\frac{P_0}{\eps}+\frac{\Lambda b_*}{\delta}
+            +(\Lambda K_f-G)\log(1/\delta)+O(1).
+\end{equation}
+If $n=0$ there is just one critical period there, and at its cycle
+\begin{equation}\label{eq:excursion}
+                (\ell-\min x)^3\sim\eps\log(1/\eps).
+\end{equation}
+\end{theorem}
+
+By the \emph{local assumptions} of Theorem~\ref{th:main} we mean
+\textup{(H1)} and \textup{(H2)} in full, \eqref{eq:normal}
+and \eqref{eq:finite} with $B>0$. In particular we retain the
+conditions at infinity and on the whole interval $I$. We omit
+only the two comparisons in \eqref{eq:gaps}.
+
+For van der Pol we have $n=0$ and $B=G=1$. More generally,
+$\psi'>0$ on $[L(0),0]$ implies $n=0$, $B=G>0$ and the
+first inequality in \eqref{eq:gaps}. The second then holds on
+a sufficiently small interval $I$ by continuity. To obtain
+two peaks we keep the van der Pol cubic and choose the restoring
+force so that $n=4$. The parameter $b$ specifying this force
+stays fixed as the bias $a$ varies.
+
+\begin{theorem}\label{th:examples}
+For $F(x)=x^2/2+x^3/3$ there is a family of polynomials
+$\psi_b$ of degree $13$, $3\le b\le4$, with the following property.
+For each fixed $b$ one can choose a compact bias interval
+$I=I_b$ with zero in its interior, independent of $\eps$, on
+which the hypotheses of Theorem~\ref{th:main} hold, including
+\eqref{eq:gaps}.
+For this choice and every sufficiently small $\eps>0$ there
+are exactly two local period maxima near $(0,\Gamma)$. The
+cycles at and between the maxima repel, and the bias $a$ is a
+regular coordinate there.
+
+The cycles at both peaks cross $x=\ell$ to the left. Measured by
+$d=h-y$ at this crossing, the smaller depth has order
+$(\eps\log(1/\eps))^{2/3}$ and the larger is asymptotic to
+$\sqrt{b\eps}$. The unique global maximizer on $I$ is the
+shallower cycle for $3\le b<11/3$ and the deeper one for
+$11/3\le b\le4$.
+\end{theorem}
+
+\subsection{The limit at the jump and the van der Pol maximum}
+The cycles at both peaks in Theorem~\ref{th:examples} have the
+same limit even after magnification at the jump. To state this precisely
+we use the blow-up of $(\ell,h,0)$ in $(x,y,\eps)$ with
+weights $(1,2,3)$. A lift records the radius $\rho_0\ge0$ and
+direction in
+\begin{equation}\label{eq:rays}
+ (x-\ell,y-h,\eps)=(\rho_0\bar x,\rho_0^2\bar y,\rho_0^3\bar\eps),
+ \quad \bar x^2+\bar y^2+\bar\eps^2=1,\quad \bar\eps\ge0
+\end{equation}
+with each direction retained at $\rho_0=0$. These directions
+form the exceptional hemisphere. The ratios
+$X=(x-\ell)/\delta$, $v=(y-h)/\delta^2$ give its interior
+coordinates. Below $h$ use $\chi=(x-\ell)/\sqrt{h-y}$ and
+$E=\eps/(h-y)^{3/2}$, with $E=0$ on the equator.
+Figure~\ref{fig:geometry}(b) shows the stereographic projection
+$(\bar x,\bar y)/(1+\bar\eps)$. At the leftward crossing
+$E=\eps/d^{3/2}$ tends to zero at either peak.
+
+\begin{theorem}\label{th:lift}
+Under the local assumptions of Theorem~\ref{th:main}, the lifts
+of all the critical cycles there have the same Hausdorff limit.
+It consists of the lift of \eqref{eq:Gamma} away from the jump
+point and two closed arcs over that point. The first runs along
+the equator from $\chi=\sqrt2$ to $-\sqrt2$. The second is the
+closure of the solution of $dX/dv=v+X^2/2$ that tracks the
+attracting branch as $v\to-\infty$,
+\begin{equation}\label{eq:airy}
+ X_*(v)=2^{2/3}\frac{\Ai'(-2^{-1/3}v)}{\Ai(-2^{-1/3}v)},
+            \qquad -\infty<v<b_* .
+\end{equation}
+\end{theorem}
+
+For comparison, the dashed curve in Figure~\ref{fig:geometry}(b)
+uses $\Bi$ in place of $\Ai$ in \eqref{eq:airy} up to its own
+first pole. The large positive argument asymptotics and first
+negative zero of $\Bi$ give the endpoints $\chi=\sqrt2$ and
+the positive horizontal direction \cite[\S\S9.7(ii), 9.9(i)]{DLMF}.
+
+For van der Pol the integral tests hold on
+$[-1/2,1/2]$ and there are no periodic orbits for $a\ge0$.
+We thus obtain a result on the entire half-line in
+\cite[(1.7)]{DD}.
+
+\begin{corollary}\label{cor:vdp}
+Let $F(x)=x^2/2+x^3/3$, $\psi(x)=x$, $a\ge-1/2$.
+For every sufficiently small $\eps>0$ the pair maximizing $T$
+is unique. Its cycle is hyperbolic and attracting, and $T_{aa}<0$
+at the maximum. The leftward excursion satisfies
+\eqref{eq:excursion}. As $\eps\downarrow0$ the lifted cycles
+converge in Hausdorff distance to the set in Theorem~\ref{th:lift},
+including both arcs over the jump, with $\ell=-1$, $h=1/6$,
+$r=1/2$.
+The maximizing bias and period satisfy
+\[
+ a_*=-\eps-12\eps^2+O(\eps^3),\qquad
+ T_{\max}=\frac9{8\eps}+3 b_*\eps^{-1/3}-\log(1/\eps)+O(1).
+\]
+\end{corollary}
+
+\noindent\textbf{Counting cycles and counting critical periods.}
+De Maesschalck, Dumortier and Roussarie
+\cite[(1), Fig.~1 and Theorem~1]{DMR} consider $\dot y=\eps(a-x)$
+and count nearby periodic orbits at fixed parameters. In their
+case~I (Hopf), the critical curve is cubic in shape and the
+passage from the attracting to the repelling arc occurs at the
+lower fold, with the bias within $O(\eps)$ of its abscissa.
+For sufficiently small $\eps>0$ they give an upper bound of
+one orbit near the transitory cycle if the slow divergence
+integral is nonzero and two if it vanishes.
+For the same slow equation and
+any fixed quintic $F$, Chen, Chen and Xiao \cite[Theorem~1.1]{CCX} obtain
+a global bound of two limit cycles for small $\eps>0$ and
+small $|a|$. They count multiplicity as the order of a zero of
+the Poincar\'e displacement function.
+
+Each of these bounds concerns intersections with a slice
+$a=\mathrm{const}$. We count stationary points of the period along
+the curve of pairs. In Theorem~\ref{th:examples},
+$a$ is a regular coordinate even across the two maxima of $T$.
+At a center one can instead vary the orbit within a period
+annulus of a fixed vector field. For example, Huzak and Rojas
+\cite[Theorem~1.1]{HR} study the period as a function of
+section height near a planar turning point.

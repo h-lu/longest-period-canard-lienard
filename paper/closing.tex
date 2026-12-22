@@ -1,0 +1,270 @@
+\section{Closing a trajectory prescribed at the upper fold}\label{sec:close}
+
+By Proposition~\ref{prop:gap}, the global comparison reduces
+to a neighborhood of $(0,\Gamma)$. For the construction in
+this neighborhood we use only the local assumptions of
+Theorem~\ref{th:main}. Since the bias can vary exponentially
+little across a family of canards, we prescribe a point near
+the upper fold and solve for the bias by matching the two
+ends of the trajectory at $x=0$.
+
+\subsection{Return from the jump}
+Take a small fixed $\rho>0$ and put $x_e=\ell+\rho$. Choose
+$\eta>0$ small compared with $\rho^2$, and put $y_0=h-\eta$,
+so $F(x_e)<y_0$. Let $e$ be the height at $x_e$ on the rightward
+passage. For $|e-h|\le\eta/2$ and $a$ close to zero write
+$(j,y_0)$ for the subsequent intersection near $R(y_0)$.
+For any smooth weight $\omega(x)$ let $\calR_\omega(e,a)$ be
+$\int\eps\omega(x)\dd t$ from $(x_e,e)$ to $(j,y_0)$ and set
+$\calR=\calR_1$. We will also need $\omega=F'$ for the
+stability calculation.
+
+We record the scalar estimates that justify differentiating the
+passage times. On a fixed bounded $z$-interval consider
+$\eps x_z=H(x,z,\lambda)$ with a smooth root $U(z,\lambda)$
+and $H_x\le-c<0$ on a tube about the root. The auxiliary parameters
+$\lambda$ range in a compact set with uniformly smooth coefficients.
+For initial data in a smaller tube at $z=0$ we have
+\begin{align}
+ x-U&=O(\eps+e^{-cz/\eps}), \label{eq:tube}\\
+ x&=U+\eps U_z/H_x(U,z,\lambda)+O(\eps^2)
+                                          \quad (z\ge z_1>0).
+ \label{eq:tube2}
+\end{align}
+For \eqref{eq:tube} we integrate the equation for $x-U$.
+The secant slope of $H$ between $U$ and $x$ is at most $-c$,
+so the solution stays in the tube for small $\eps$. For
+\eqref{eq:tube2} we use the same estimate with the approximation
+$U+\eps U_z/H_x(U,z,\lambda)$, whose residual before division
+by $\eps$ is $O(\eps^2)$.
+
+For uniformly smooth data both estimates hold with any fixed
+number of $\lambda$ derivatives, after reducing $c$. Put
+$U_0=U$ and $U_1=U+\eps U_z/H_x(U,z,\lambda)$.
+For $m=0,1$ set $E=x-U_m$ and
+$r_m=\eps\partial_z U_m-H(U_m,z,\lambda)$. Then
+\[
+ \eps E_z=H(U_m+E,z,\lambda)-H(U_m,z,\lambda)-r_m .
+\]
+At fixed $E$ the pure $\lambda$ derivatives of the right side
+are $O(|E|+\eps^{m+1})$. On differentiating along the solution,
+the highest derivative of $E$ has coefficient $H_x(x,z,\lambda)$.
+All products of lower derivatives are controlled by induction.
+Integration against $\eps^{-1}e^{-c(z-u)/\eps}$ gives the
+claimed estimates.
+
+Away from the initial end \eqref{eq:tube2} also holds with any
+fixed number of $z$ derivatives. Indeed one can first cancel
+further powers of $\eps$. If $r_m=\eps^{m+1}r+O(\eps^{m+2})$,
+we add $\eps^{m+1}r/H_x(U,z,\lambda)$ to $U_m$. Each subsequent
+$z$ derivative of the error costs at most one power of $\eps$
+by the equation.
+
+For polynomially bounded data derivatives the same reasoning
+gives polynomial bounds. The derivative in the initial value
+alone is $\exp(\eps^{-1}\int_0^z H_x\dd u)$, exponentially small
+for $z\ge z_1$, as are its fixed-order derivatives. These
+conclusions apply at a transverse terminal section by implicit
+differentiation if the crossing speed in $z$ is bounded away
+from zero and the section is independent of the initial value.
+
+We obtain, with $R$ continued slightly above $h$,
+\begin{equation}\label{eq:return}
+ \calR_\omega(e,a)=-\int_{y_0}^e\omega(R(y))g_a(R(y))\dd y
+                    +O_{C^3(e,a)}(\eps),\qquad j=R(y_0)+O(\eps).
+\end{equation}
+To see this, we first choose $x_b<r$ close to $r$ and then
+take $\eta$ sufficiently small. From $x_e$ to $x_b$ the
+velocity $y-F(x)$ is bounded below by a positive constant.
+Integrating in $x$ gives an arrival height $e_b=e+O_{C^3}(\eps)$
+and a slow time $O_{C^3}(\eps)$. For $z=e_b-y$ we obtain
+\[
+        \eps x_z=(F(x)-y)/q_a(x).
+\]
+It satisfies \eqref{eq:tube} with $U=R(e_b-z)$. Replacing
+$-\omega(x)g_a(x)$ by its value on $U$ in the integral up to
+$e_b-y_0$ costs $O_{C^3}(\eps)$ by \eqref{eq:tube}--\eqref{eq:tube2},
+including the moving endpoint. On a final fixed interval in $y$,
+$e$ occurs only in the initial data. Thus all derivatives of $j$
+through order three involving $e$ are exponentially small.
+
+\subsection{Matching across the lower fold}
+An upper arc is a trajectory of \eqref{eq:system} from $(i,y_0)$
+near $M(y_0)$ to $(j,y_0)$ near $R(y_0)$, with $y>y_0$
+between the two endpoints. Suppose such arcs depend on
+a section coordinate $\xi$ and the bias $a$. Their contribution
+to $P$ is denoted by $\mathcal T(\xi,a)$. On the central part
+of the lower arc $x$ decreases and we use
+\begin{equation}\label{eq:p}
+ p=(F(x)-y)/\eps,\qquad
+ \eps p'=F'(x)+\frac{a-\psi(x)}p,\qquad
+ p_0(x)=\frac{\psi(x)}{F'(x)} .
+\end{equation}
+Here $p_0$ is smooth and positive on $(\ell,r]$, with
+$p_0(0)=\psi'(0)/F''(0)$. In this coordinate slow time is
+$-dx/p$. The next lemma separates the dependence of the period
+on the upper arc from the choice of $a$.
+
+\begin{lemma}\label{lem:match}
+Fix $K$ sufficiently large. Suppose for $|a|\le K\eps$ that
+$i,j,\mathcal T$ are smooth with polynomial bounds through three
+derivatives in $(\xi,a)$, and all derivatives of $i,j$ involving
+$\xi$ through this order are exponentially small. Assume $i,j$
+belong to sufficiently small fixed neighborhoods of $M(y_0),R(y_0)$,
+respectively. Each label $\xi$ gives a unique closing bias $a(\xi)$
+in this range. Its first three derivatives are exponentially small.
+For each fixed $N\ge1$ we have, uniformly in the labels,
+\begin{equation}\label{eq:formal}
+ a(\xi)=\bar a_N(\eps)+O(\eps^{N+1}),\qquad
+ \bar a_N(\eps)=\sum_{j=1}^N a_j\eps^j .
+\end{equation}
+The coefficients are determined by
+\begin{equation}\label{eq:aj}
+ a_j=\sum_{i+k=j-1}p_i(0)p_k'(0),\qquad
+ p_j=\frac{\sum_{i+k=j-1}p_i p_k'-a_j}{F'}\qquad (j\ge1)
+\end{equation}
+near zero, with indices $i,k\ge0$. The lower arc contributes
+\begin{equation}\label{eq:lower}
+ \int_{\rm lower}\eps\omega(x)\dd t
+      =\int_{M(y_0)}^{R(y_0)}\frac{\omega(x)}{p_0(x)}\dd x+O(\eps)
+\end{equation}
+with exponentially small first three total $\xi$ derivatives.
+In particular, along the closed family,
+\[
+ \frac{d^jP}{d\xi^j}=(\partial_\xi^j\mathcal T)(\xi,a(\xi))
+                     +O(e^{-c/\eps}),\qquad 1\le j\le3 .
+\]
+Every sequence of cycles tending to $(0,\Gamma)$ eventually
+has $|a|<K\eps$.
+\end{lemma}
+
+\begin{proof}
+For each prescribed upper arc we transport its two endpoints
+to a fixed interval about zero. There we solve the matching
+equation and compute the common expansion of the bias. Finally
+we show why every sequence approaching $(0,\Gamma)$ must
+eventually satisfy $|a|<K\eps$. Lemma~\ref{lem:charts} will
+supply the sections that cover these sequences.
+
+\textbf{Step 1. Transport on the regular branches.}
+Fix $c>0$ small with $M(y_0)<-c<0<c<R(y_0)$. We integrate
+backwards from $(i,y_0)$ and forwards from $(j,y_0)$, using
+$z=y_0-y$ in both cases. The equation
+$\eps x_z=(F(x)-y)/q_a(x)$ is contracting down to and slightly
+past the respective sections $x=-c,c$. There
+$x_z=-1/F'(x)+O(\eps)$, and by \eqref{eq:tube2}
+\begin{equation}\label{eq:pc}
+                 p(\pm c)=-q_a(\pm c)/F'(\pm c)+O(\eps).
+\end{equation}
+This holds for arbitrary $a\to0$. The section data and the
+integrals on the regular pieces have polynomial derivative
+bounds, with exponentially small derivatives involving $\xi$.
+For $|a|\le K\eps$, integration of \eqref{eq:tube} gives their
+portions of \eqref{eq:lower}, since on a root of $F(x)=y$ one
+has $g(x)\dd y=-dx/p_0(x)$.
+
+\textbf{Step 2. Existence and uniqueness.}
+With the data from Step~1, let $p_L$ solve \eqref{eq:p} from
+$-c$ to zero and $p_R$ from $c$ to zero. On $p_0/2\le p\le2p_0$,
+\[
+ \eps(p-p_0)'=\frac{\psi(x)-a}{pp_0}(p-p_0)
+                       +\frac a{p_0}-\eps p_0' .
+\]
+Since $\psi(x)/x$ is positive near zero and $a=O(\eps)$, the
+propagator from $t$ to $x$ on either half, $|t|\ge|x|$, is bounded
+by $C\exp[-c_1(t^2-x^2)/\eps]$. Its integral in $t$ is bounded
+by $C\eps/(|x|+\sqrt\eps)$, by using both
+$t^2-x^2\ge(t-x)^2$ and $t^2-x^2\ge |x||t-x|$.
+Consequently
+\begin{equation}\label{eq:gauss}
+ |p-p_0|\le C |p(\pm c)-p_0(\pm c)|e^{-c_1(c^2-x^2)/\eps}
+                        +\frac{C\eps}{|x|+\sqrt\eps}.
+\end{equation}
+For endpoint errors $o(1)$ the right side is uniformly $o(1)$.
+Since $\min_{[-c,c]}p_0>0$, both solutions continue to zero.
+
+Put $\Phi=p_L(0)-p_R(0)$ and fix $K>1+\max_{[-c,c]}|p_0p_0'|$.
+At $a=\pm K\eps$ the forcing $a/p_0-\eps p_0'$ has the sign
+of $a$ and modulus at least $c_2\eps$. On $|t|\le\sqrt\eps$
+the propagator to zero is bounded below by a positive constant.
+The two integrations have opposite orientations, so the two
+forcing integrals add in $\Phi$. Their combined magnitude is
+at least a constant times $\sqrt\eps$, whereas the endpoint
+terms are exponentially small. Thus $\Phi$ has the sign of $a$
+at both ends of the bias interval.
+
+In the equation for $\partial_a p$ the coefficient is
+$(\psi-a)/(\eps p^2)$ and the forcing is $1/(\eps p)$. The
+same propagator estimates give
+\begin{equation}\label{eq:phia}
+                 c_3/\sqrt\eps\le\Phi_a\le C/\sqrt\eps ,
+\end{equation}
+since the endpoint derivatives contribute only exponentially
+small terms. Hence there is a unique smooth match. Successive
+differentiation gives polynomial bounds through order three
+for $p_L,p_R$ and the integrals of $\omega/p$ on the two halves.
+Derivatives involving $\xi$ are exponentially small because
+$\xi$ enters only through the endpoint data. By implicit
+differentiation and \eqref{eq:phia} the first three derivatives
+of $a(\xi)$ are also exponentially small. The chain rule now gives
+exponentially small total derivatives of the lower integral.
+In the first three total derivatives of $\mathcal T(\xi,a(\xi))$
+every term involving a derivative of $a$ is likewise
+exponentially small.
+
+The matched curve lies below $y_0$ on its lower part, with
+$\dot x<0$ on $[-c,c]$. There is just one upward crossing of
+$y_0$, so its traversal time is the least period. Conversely,
+both halves reach the ray $x=0$, $y<0$, on which every crossing
+has $\dot x<0$. As a simple closed orbit can intersect this
+ray at most once, closure requires $\Phi=0$.
+
+\textbf{Step 3. The common coefficients.}
+Put $\widehat p_N=\sum_{j=0}^N\eps^j p_j$. With the choice
+\eqref{eq:aj} all coefficients through order $N$ vanish in
+\[
+          F'\widehat p_N+\bar a_N-\psi
+                      -\eps\widehat p_N\widehat p_N'.
+\]
+Each numerator in \eqref{eq:aj} vanishes at the simple zero
+of $F'$, so the division is smooth. For a matched orbit,
+the equation for $p-\widehat p_N$ has coefficient
+$(\psi-a)/(p\widehat p_N)$ and forcing
+$(a-\bar a_N)/\widehat p_N+O(\eps^{N+1})$ before division
+by $\eps$. Thus the same propagator bounds as in
+\eqref{eq:gauss} apply. Write $K_N(t)$ for the positive
+propagator from $t$ to zero on each half.
+The two values of $p-\widehat p_N$ at zero agree. Subtracting
+the two integral formulas and multiplying by $\eps$ gives
+\[
+ (a-\bar a_N)\int_{-c}^c\frac{K_N(t)}{\widehat p_N(t)}\dd t
+   =O\left(\eps^{N+1}\int_{-c}^c K_N(t)\dd t\right)+O(e^{-c'/\eps}).
+\]
+Both integrals are comparable to $\sqrt\eps$, proving
+\eqref{eq:formal}. For $N=1$ the forcing is thus $O(\eps^2)$.
+Applying the propagator estimate of Step~2 to
+$p-\widehat p_1$ gives, on either half,
+\[
+ |p-\widehat p_1|\le C|p(\pm c)-\widehat p_1(\pm c)|
+ e^{-c_1(c^2-x^2)/\eps}+\frac{C\eps^2}{|x|+\sqrt\eps}.
+\]
+By \eqref{eq:pc} the endpoint errors are $O(\eps)$.
+Since $\widehat p_1=p_0+\eps p_1$, we obtain
+$p=p_0+O(\eps)$ on $[-c,c]$, proving \eqref{eq:lower}.
+
+\textbf{Step 4. Necessity of the bias range.}
+For a sequence tending to $(0,\Gamma)$ the two extreme
+abscissas tend to $\ell,r$, and both turn heights tend to $h$.
+The rightward crossing of $x_e$ has $e\to h$ since $y$ first
+increases and then decreases between the turns and $Y_+\to h$
+by \eqref{eq:turns}. The intersections at $y_0$ approach
+$M(y_0),R(y_0)$ and the central part of the leftward arc has
+$p>0$. We now hold the actual endpoint data \eqref{eq:pc}
+fixed at $\pm c$. The signs at $\pm K\eps$ in Step~2 still
+hold for these $o(1)$ endpoint errors. For $p>0$ the right
+side of \eqref{eq:p} increases with $a$. If $a>K\eps$,
+comparison from $-c$ gives a larger $p_L(0)$ than at $K\eps$,
+while comparison from $c$ gives a smaller $p_R(0)$. Hence
+$\Phi>0$. For $a<-K\eps$ we obtain $\Phi<0$. Neither case
+allows a match.
+\end{proof}

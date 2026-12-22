@@ -1,0 +1,51 @@
+\begin{figure}
+\centering
+\input{figures/paths}
+\begin{tikzpicture}[every node/.style=marklabel]
+  % Schematic physical coordinates about the jump point.
+  \begin{scope}[x=1.12cm,y=1.08cm]
+    \draw[critical,domain=-1.94:1.94,samples=101]
+          plot (\x,{-.68*(\x)*(\x)});
+    \draw[level] (-2.22,0) -- (2.25,0) node[right] {$h$};
+    \draw[level] (0,.98) -- (0,-2.42) node[below] {$x=\ell$};
+    \draw[level] (1.74,0) -- (1.74,1.22);
+    \draw[route,direction=.65]
+      (1.81,-2.56) .. controls (1.67,-2.20) and (1.50,-1.91) .. (1.29,-1.74)
+      .. controls (.97,-1.50) and (.45,-1.515) .. (0,-1.451);
+    \draw[route,direction=.43]
+      (0,-1.451) .. controls (-.70,-1.35) and (-1.30,-1.34) .. (-1.30,-1.1492)
+      .. controls (-1.30,-.92) and (-1.035,-.46) .. (-.81,-.158);
+    \draw[route,direction=.58]
+      (-.81,-.158) .. controls (-.54,.203) and (-.23,.56) .. (.27,.72)
+      .. controls (.77,.88) and (1.29,.91) .. (1.74,.93)
+      .. controls (1.98,.94) and (2.17,.947) .. (2.32,.95);
+    \node[landmark,label=above right:{$(\ell,h)$}] at (0,0) {};
+    \node[landmark] at (0,-1.451) {};
+    \node[landmark,label=above:{$(x_e,e)$}] at (1.74,.93) {};
+    \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},line width=.56pt]
+        (0,-.085) -- node[right] {$d$} (0,-1.365);
+    \node at (-1.95,-1.68) {$L$};
+    \node at (1.95,-1.68) {$M$};
+    \node[panel] at (0,-3.10) {(a) Crossing and exit (schematic)};
+  \end{scope}
+  % Stereographic image of the exceptional hemisphere.
+  \begin{scope}[shift={(6.50,-.73)},x=2.02cm,y=2.02cm]
+    \draw[critical] (0,0) circle[radius=1];
+    \draw[route,direction=.54] (-24.4698:1)
+                  arc[start angle=-24.4698,end angle=-155.5302,radius=1];
+    \draw[route,direction=.52] plot coordinates {\pathAi};
+    \draw[alternate,direction=.47] plot coordinates {\pathBi};
+    \node[landmark,label=left:{$L$}] at (-.91018,-.414214) {};
+    \node[landmark,label=right:{$M$}] at (.91018,-.414214) {};
+    \node[landmark,label=right:{$+x$}] at (1,0) {};
+    \node[text=passage] at (-.20,.76) {$\Ai$};
+    \node[text=contrast] at (.265,-.153) {$\Bi$};
+    \node[text=passage,font=\footnotesize\sffamily] at (0,-.693) {equator};
+    \node[panel] at (0,-1.296) {(b) Magnified fold};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Crossing depth $d$ and exit height $e$.
+(b) The selected limit (solid) and one direct passage
+(dashed, $\Bi$).}
+\label{fig:geometry}
+\end{figure}

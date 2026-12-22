@@ -1,0 +1,229 @@
+\section{Excluding longer cycles away from the transition}\label{sec:global}
+
+The inequalities in \eqref{eq:gaps} compare singular paths.
+To deduce a uniform gap for small positive $\eps$, we must
+control both the limiting orbits and the time spent near the
+equilibrium. We can do this before constructing any canards.
+
+\begin{proposition}\label{prop:gap}
+Assume \textup{(H1)}, \textup{(H2)} and \eqref{eq:gaps}.
+For every neighborhood $U$ of $(0,\Gamma)$ there is a
+$\nu>0$ such that $P\le P_0-\nu$ for all pairs outside $U$
+with $a\in I$ and $\eps$ sufficiently small.
+\end{proposition}
+
+\subsection{Confinement and the turns of both coordinates}
+We show that all cycles lie in a fixed compact rectangle.
+Write $b=x_a$. By compactness of $I$ we can take $K$ so large
+that for $|x|\ge K$ both $F(x)$ and $\psi(x)-a$ have the sign
+of $x$ and $|F(x)|\ge1$, uniformly in $a$. Choose a smooth bounded
+nondecreasing function $U_1$ with $U_1'=1$ on $[-K,K]$ and
+$U_1'=0$ outside $[-K-1,K+1]$. For
+\[
+ V=\eps\int_b^x (\psi(t)-a)\dd t+y^2/2-\eps U_1(x)y
+\]
+we have
+\[
+ \dot V/\eps=q_a(x)(F(x)-\eps U_1(x))+U_1'(x)y(F(x)-y).
+\]
+For small $\eps$ this derivative is negative outside a fixed
+rectangle. Indeed, it is negative for $|x|\ge K+1$. For
+$|y|$ large it is also negative on the two transition intervals
+and on $[-K,K]$. On each cycle $V$ therefore attains its maximum
+inside the rectangle, where it is uniformly bounded. Since the
+integral in $V$ is nonnegative and $U_1$ is bounded, we obtain
+a uniform bound on $|y|$. At the extreme abscissas $y=F(x)$,
+so $|x|$ is bounded as well.
+
+In this rectangle write $q_a(x)=(b-x)D_a(x)$ with
+$0<c\le D_a\le C$, using the simple zero hypothesis. In coordinates
+$u=x-b$, $z=y-F(x)$ we have
+\begin{equation}\label{eq:velocity}
+ \dot u=z,\qquad \dot z=-\eps uD_a(x)-F'(x)z.
+\end{equation}
+Both $u$ and $z$ change sign by periodicity. By \eqref{eq:velocity}
+all crossings of a given coordinate half-axis are transverse
+and have the same orientation. Since the orbit is a simple
+closed curve, each half-axis is crossed exactly once.
+Write $m_-,m_+$ for the extreme abscissas and
+$Y_-,Y_+$ for the extreme heights. There are two graphs
+$x_-(y)<b<x_+(y)$ on $(Y_-,Y_+)$, traversed upwards on the left
+and downwards on the right. They turn at $F(m_-),F(m_+)$,
+respectively, and $Y_-<F(b)<Y_+$.
+
+Consider a sequence of cycles with $\eps\to0$ and $b\to b_0$.
+If $b_0>0$, then $F'\ge c>0$ on the part $x\ge b$.
+For large $C$, \eqref{eq:velocity} gives $\dot z>0$ at
+$z=-C\eps$ there. Thus $z\ge-C\eps$ from $m_+$ down to $b$
+and $Y_-\ge F(b)-C\eps$. Fix $\sigma>0$ small. For small
+$\eps$ we have $F(b-\sigma)<Y_-$, so that $\dot x>0$ at
+any intersection with $x=b-\sigma$. The cycle would lie in
+$x>b-\sigma$, where the divergence $-F'$ is strictly negative.
+This contradiction leaves $b_0\in(\ell,0]$.
+
+For small $\eps$ along this sequence we have
+\begin{equation}\label{eq:turns}
+ m_-<0<m_+,\qquad Y_-<0,\qquad Y_-\to0,\qquad Y_+\le h+o(1).
+\end{equation}
+Indeed, a cycle confined to $x\ge0$ or to $[\ell,0]$ in $x$
+is excluded by the divergence. If $b<0$ and $m_-<\ell$, the
+rightward crossing of $\ell$ has $y>h$. Then $Y_+>h$, whereas
+$\max_{[b,0]}F=F(b)$ stays strictly below $h$. The orbit from
+$(b,Y_+)$ crosses $0$ in bounded fast time. These observations
+give the first inequality, and $y<0$ at the leftward crossing
+of $0$. On $x\ge b$ we have $F\ge0$ and on $x\le b$ we have
+$F\le h$. Below $-\sigma$ on the right or above $h+\sigma$
+on the left the horizontal speed has modulus at least $\sigma$,
+so the additional height change is at most $C\eps/\sigma$.
+This proves \eqref{eq:turns}.
+
+\subsection{Slow time in a strip about the equilibrium}
+The graphs alone need not control the integral of $|g_a|$ close
+to $x=b$. We estimate this part in the original time using
+\eqref{eq:velocity}.
+
+\begin{lemma}\label{lem:strip}
+Along every sequence as in \eqref{eq:turns}, uniformly for
+$0<\sigma<1$,
+\[
+                  \int_{|x-b|\le\sigma}\eps\dd t
+                       \le C(\sigma+\sqrt\eps).
+\]
+\end{lemma}
+
+\begin{proof}
+The angle $\theta=\arg(\sqrt\eps\,u+iz)$ satisfies
+\[
+ \dot\theta=-\sqrt\eps\,
+  \frac{z^2+\eps D_a u^2+F'u z}{z^2+\eps u^2}.
+\]
+Since $D_a$ is bounded below by a positive constant, we have
+\[
+ c\eps\le -\sqrt\eps\,\dot\theta+
+        \frac{\eps |F'u z|}{z^2+\eps u^2}.
+\]
+On any subarc of a quadrant the net angular change has modulus
+at most $\pi/2$. Integrating and using $|z|\dd t=|dx|$, we
+bound the slow time on this subarc by
+\[
+ C\sqrt\eps+C\int\frac{|F'(x)|}{|u|}\,|dx|.
+\]
+For $|u|\ge c_0|b|$ the ratio is bounded by $C_{c_0}$ since
+$F'(0)=0$. There is just one arc in each quadrant and $x$ is
+monotone on it. Hence the part of the strip with
+$|u|\ge c_0|b|$ costs $O(\sigma+\sqrt\eps)$ for any fixed
+$0<c_0<1$.
+
+It remains to bound the time for $|u|\le c_0|b|$.
+Fix a small $k>0$. If $|b|\le k\sqrt\eps$, then for
+$|u|\le k\sqrt\eps$ we have $|F'u z|\le Ck(z^2+\eps u^2)$.
+Thus $\dot\theta\le-c\sqrt\eps$, and the slow time in this
+region is $O(\sqrt\eps)$.
+
+Suppose $B_0=|b|>k\sqrt\eps$. On $|u|\le 2c_1 B_0$ for small
+$0<c_1<1/2$, $F'$ has the sign of $b$, $|F'|\ge c B_0$ and
+$F\ge c B_0^2$ since $b$ stays away from $\ell$. On either
+arc of fixed sign of $z$,
+\begin{equation}\label{eq:energy}
+             \frac{d(z^2)}{du}=-2 F'z-2\eps u D_a .
+\end{equation}
+On the leftward arc the height is minimal at $x=b$ and
+negative at $x=0$, hence negative between these two points.
+Since $x=0$ corresponds to $u=-b$, we have $y<0$ and hence
+$|z|\ge c B_0^2$ from $u=0$ to $u=-2c_1b$. In the other
+direction, from $u=0$ towards $2c_1 b$, the term $-2F'z$
+in \eqref{eq:energy} contributes
+nonnegatively to the change in $z^2$. The possible loss is
+at most $C\eps c_1^2 B_0^2\le C(c_1/k)^2 B_0^4$. Choosing
+$c_1$ small in terms of $k$, we reach $2c_1 b$ with
+$|z|\ge c' B_0^2$ throughout.
+
+The two arcs have the same extreme abscissas, so the rightward
+arc also crosses $|u|\le2c_1B_0$. Here $z>0$ and
+$dz/du=-F'-\eps uD_a/z$. From $u=2c_1 b$ towards zero,
+$u$ and $F'$ have the same sign until $u=0$. Thus $z$ increases
+by at least $c B_0$ per unit distance. In particular $z\ge c c_1 B_0^2$
+from $u=c_1 b$ to zero. From zero towards $-c_0 b$, the first
+term of \eqref{eq:energy} again contributes nonnegatively.
+Taking $0<c_0<c_1$ small enough in terms of $c_1$ and $k$, we retain
+$z\ge c' B_0^2$. Since $|dx|=|z|\dd t$, the two crossings of
+$|u|\le c_0 B_0$ cost $O(\eps/B_0)=O(\sqrt\eps)$ in slow time.
+\end{proof}
+
+\subsection{The limiting periods}
+We can now pass to the limit on each height graph and compare
+the resulting times, without prescribing which periodic orbits
+persist at a given bias.
+
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Suppose there are pairs outside $U$ with $\eps\to0$ and
+$\liminf P\ge P_0$. Passing to a subsequence, we may assume
+$a\to a^0$, $b\to b_0$, $m_-\to m$, $m_+\to r_1$ and
+$Y_+\to Y$. By \eqref{eq:turns}, $0\le Y\le h$. Each graph satisfies
+\[
+ \int_{Y_-}^{Y_+}|y-F(x_\pm(y))|\dd y
+                =\eps\int_{\rm arc}|q_a(x)|\,|dx|=O(\eps).
+\]
+Each graph is monotone on either side of its turn. Selecting
+limits on a countable dense set on each limiting interval of
+monotonicity gives convergence at every continuity point of
+the limiting graph. Along this subsequence, the integral bound
+implies $F(x_\pm(y))\to y$ almost everywhere on $(0,Y)$.
+Convergence of the graphs is uniform on compact subintervals
+away from the turns where the limit is continuous. We also have
+\begin{equation}\label{eq:upperheight}
+                   Y\le\max\{F(b_0),F(r_1)\}.
+\end{equation}
+Otherwise $y-F(x)$ would stay uniformly positive from $(b,Y_+)$
+past $m_+$ since $F$ has no interior maximum on $[b,m_+]$
+and the change of $y$ in bounded fast time is $O(\eps)$.
+
+\textbf{Case 1.} Suppose $b_0<0$. Then $Y\ge F(b_0)>0$.
+If $F(m)>0$, the left graph would decrease with height just
+above zero. Yet the only possible root to the left of $b_0$
+there is $L$, which increases. Since $F(m)\ge0$, we have
+$F(m)=0$ and $m=L(0)$. The rightward crossing of $\ell$ gives
+$Y=h$, hence $r_1=r$ by \eqref{eq:upperheight}. Both graphs
+increase with height between their limiting turns. This
+excludes $M$ almost everywhere, leaving $L$ and $R$.
+
+\textbf{Case 2.} Suppose $b_0=0$. Then $a^0=0$ and $F(r_1)=Y$
+by \eqref{eq:upperheight}. Put $\lambda=F(m)$. If $m\ge\ell$
+then $\max_{[m_-,b]}F\to\lambda$. As in \eqref{eq:turns}, any
+fixed excess above this maximum can be followed by only $O(\eps)$
+further rise. Hence $Y=\lambda$. If $m<\ell$ then $Y=h$ by
+the crossing of $\ell$. The right graph tends to $R$. The left
+graph tends to $M$ below $\lambda$ and to $L$ above $\lambda$,
+since it decreases and then increases with height.
+
+On each graph we integrate $|g_a(x)|\dd y$ with increasing
+limits. With a continuous cutoff vanishing for $|x-b|\le\sigma$
+and equal to one for $|x-b|\ge2\sigma$, bounded convergence
+applies. By Lemma~\ref{lem:strip} the omitted slow time has
+limsup $O(\sigma)$. Letting $\sigma\downarrow0$, we obtain
+\begin{equation}\label{eq:limits}
+ \lim P=
+ \begin{cases}
+ P_{\rm rel}(a^0),&b_0<0,\\
+ \displaystyle\int_0^\lambda(g(M(y))-g(R(y)))\dd y,
+                    &b_0=0,\quad m\ge\ell,\\
+ P_0-\Delta(\lambda),&b_0=0,\quad m<\ell .
+ \end{cases}
+\end{equation}
+This includes $Y=0$. The integrand in \eqref{eq:rel} is a sum
+of reciprocals of positive affine functions of $a$, hence convex.
+The possible singularity at $a=0$ is bounded by $C/\sqrt y$.
+By continuity and convexity, $P_{\rm rel}$ is bounded by its
+larger endpoint value. Both are below $P_0$ by \eqref{eq:gaps}
+and $P_{\rm rel}(0)=P_0-\Delta(0)$.
+
+The integrand in the second case of \eqref{eq:limits} is
+positive. In the third case $\lambda<h$. By \eqref{eq:gaps}
+a limit at least $P_0$ therefore requires $a^0=0$, $m=\ell$
+and $Y=h$. Both turns then tend in height to $h$ and the
+rightward arc between them covers the limiting interval $[\ell,r]$.
+Near zero height both graphs stay close to $0$ by monotonicity
+and $b\to0$. Together with uniform convergence on compact
+interior intervals this gives Hausdorff convergence to $\Gamma$.
+Since $a^0=0$, the pairs eventually belong to $U$, a contradiction.
+\end{proof}

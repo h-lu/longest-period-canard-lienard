@@ -1,0 +1,190 @@
+\section{Strict comparison of two maxima}\label{sec:order}
+
+If the period has two local maxima, which is higher?
+We compare the slow period $P_{\log}$ at \eqref{eq:wlog}
+with $P_{\rm deep}$ at the second maximum by integrating the
+period derivative between the two depths. When all three terms
+lie on a single edge, the leading integral can vanish. In that
+case the lower limit of integration can decide the ordering.
+
+\subsection{The leading difference}
+The intervening minimum and the second maximum together
+require two positive edge roots counted with multiplicity.
+Thus all three terms of \eqref{eq:poly} must be present with
+$0<m<n$. There are either two binomial edges or a single
+trinomial edge. As $\alpha$ decreases from $2/3$ to zero, the
+minimizing power $i$ goes from $0$ to $n$ through $m$, with
+all three tied in the single-edge case. For the logarithmic
+maximum we need $b_0=\gamma>0$, so $M_\eps=\gamma\eps^{p+1}$.
+Since $B>0$, a positive root then requires $\beta<0$.
+
+Let $\alpha$ be the smaller of the two edge exponents, or the
+unique exponent if there is just one. Then
+\begin{equation}\label{eq:lastedge}
+ \alpha=\frac1{n-m},\qquad h_\alpha=\alpha n\le p+1,\qquad
+ \frac{d_{\rm deep}}{\eps^\alpha}\longrightarrow u_+ ,
+\end{equation}
+where $d_{\rm deep}$ is the depth at $P_{\rm deep}$ and
+$u_+$ is the largest positive root of $B_\alpha$. Indeed the
+last edge satisfies $\alpha n=1+\alpha m$, and the smallest
+exponent gives the greatest depth as $\eps\to0$. On that scale
+the larger depth corresponds to the larger root if there are
+two. We also allow sequences along which a double root splits
+into a minimum and a maximum.
+
+For $u$ in a compact subinterval of $(0,\infty)$ we claim
+\begin{equation}\label{eq:primitive}
+ \frac{P(\eps^\alpha u)-P_{\log}}{\eps^{h_\alpha+3\alpha/2}}
+       \longrightarrow -2\sqrt2\int_0^u\sqrt v\,B_\alpha(v)\dd v
+\end{equation}
+uniformly, using $d$ as the argument of $P$. Indeed
+\eqref{eq:w} and \eqref{eq:slope} give
+\begin{equation}\label{eq:integrated}
+ P(d)-P_{\log}
+ =2\eps\int_{w_{\log}}^{w(d)}\calG\dd w
+      -2\sqrt2\int_{d_{\log}}^d \sqrt t\,\calA_{t/\delta^2}J\dd t
+      +O(e^{-c/\eps}).
+\end{equation}
+Let $d=\eps^\alpha u$ with $u$ in a fixed interval
+$[u_1,u_2]\subset(0,\infty)$. For $d_{\log}\le t\le d$ we have
+\[
+ \frac{t}{\delta^2}\ge\frac{d_{\log}}{\delta^2}\to\infty,
+ \qquad t\le\eps^\alpha u_2\to0 .
+\]
+Thus \eqref{eq:escape} holds along every such sequence of depths,
+even if $t/\eps^\alpha\to0$. By \eqref{eq:logs} we have
+$\partial_w\log\calG\le-1/2$ uniformly for
+$w_{\log}\le w\le w(d)$ when $\eps$ is small.
+Since $\calG(w_{\log})\sim M_\eps$, the exit contribution satisfies
+\[
+ 0\le 2\eps\int_{w_{\log}}^{w(d)}\calG\dd w
+ \le 4\eps\calG(w_{\log})=O(\eps^{p+2}).
+\]
+This is negligible since $h_\alpha+3\alpha/2<p+2$ by
+\eqref{eq:lastedge}. In the second integral
+$V=O(\eps^{h_\alpha})$ uniformly up to $d=\eps^\alpha u$.
+By Proposition~\ref{prop:average} we may replace the average
+by $\Pi$ to leading order. Substituting $t=\eps^\alpha v$ and
+using $d_{\log}/\eps^\alpha\to0$ proves \eqref{eq:primitive}.
+
+The sign in \eqref{eq:primitive} gives the following alternatives.
+For two distinct edges, $B_\alpha(v)=B v^n+\beta v^m<0$ on
+$(0,u_+)$, so the deeper maximum is strictly higher. For a
+double root on a single edge, $B_\alpha$ is positive on
+$(0,u_+)$, so any maximum arising from a split of the root
+is strictly lower. There remains a single edge with two
+simple positive roots. Here too the sign of the limiting
+integral at $u_+$ decides the ordering unless it vanishes.
+
+\subsection{When the leading integral vanishes}
+Suppose the single edge has two simple positive roots. In this
+case the three terms have the same exponent, so for the integer
+$q=n-m\ge2$ we have
+\begin{equation}\label{eq:resonance}
+            \alpha=1/q,\qquad m=pq,\qquad n=(p+1)q.
+\end{equation}
+Set $\lambda=\eps^{1/q}$. To compare heights we keep the full
+integral \eqref{eq:J0} and replace the bias by its common
+expansion \eqref{eq:formal} of order $n$. Define
+\begin{equation}\label{eq:primitive0}
+ H_0(\lambda,u)=-2\sqrt2\int_0^u\sqrt v\,
+      \frac{J_0(\lambda v,\bar a_n(\lambda^q),\lambda^q)}
+           {\lambda^n}\dd v .
+\end{equation}
+It is smooth up to $\lambda=0$ for $u>0$, with
+$H_0(0,u)=-2\sqrt2\int_0^u\sqrt v\,B_\alpha(v)\dd v$.
+Indeed the three prefactors in \eqref{eq:Jform} become
+$\lambda^n v^n$, $\lambda^n v^m$ and
+$\lambda^n(a_p+O(\lambda^q))$, respectively, by
+\eqref{eq:resonance}. The quotient in \eqref{eq:primitive0}
+is therefore smooth even at $(\lambda,v)=(0,0)$. Now
+$\partial_u H_0(0,u_+)=0$ and
+$\partial_u^2 H_0(0,u_+)=-2\sqrt{2u_+}\,B_\alpha'(u_+)<0$.
+On a small fixed closed interval $I_+$ about $u_+$, the
+second derivative stays negative for small $\lambda$.
+By the implicit function theorem the maximum on $I_+$ is
+attained at the unique smooth continuation of $u_+$. Denote
+the maximum value by $H_+(\lambda)$.
+
+The Taylor expansion of $H_+$ involves integer powers of
+$\lambda$. The other endpoint in \eqref{eq:integrated}
+contributes a logarithmic term between two consecutive powers
+of $\lambda$ in the period difference.
+
+\begin{lemma}\label{lem:ordering}
+In the case \eqref{eq:resonance} with two simple positive roots,
+\begin{equation}\label{eq:ordering}
+ P_{\rm deep}-P_{\log}
+ =\lambda^{n+3/2} H_+(\lambda)
+       +2\gamma\eps^{p+2}w_{\log}(1+o(1)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We evaluate \eqref{eq:integrated} at $d=\lambda u$ uniformly
+for $u\in I_+$. As in the proof of \eqref{eq:primitive}, the
+exit contributes $O(\eps^{p+2})$. Throughout the second
+integral $V=O(\eps^{p+1})$ and $\tau=\eps/t^{3/2}$ at depth
+$t$. Thus replacing $\calA_{t/\delta^2}J$ by $J_0$ gives an
+integrated error bounded by
+\[
+ C\eps^{p+1}\int_{d_{\log}}^{\lambda u}
+     \sqrt t\left(\frac{\eps}{t}+\frac{\eps^2}{t^3}\right)\dd t
+ \le C'\eps^{p+2}\left(\sqrt\lambda+\frac1{w_{\log}}\right)
+\]
+by \eqref{eq:precision} and $d_{\log}^{3/2}=\eps w_{\log}/\kappa$.
+Replacing the closing bias in $J_0$ by $\bar a_n$ costs
+$O(\eps^{n+1}\lambda^{3/2})=o(\eps^{p+2})$ by smoothness of
+$J_0$ and \eqref{eq:formal}.
+
+We now extend the integral of $J_0(t,\bar a_n,\eps)$ down to
+zero. With its prefactor this gives
+$\lambda^{n+3/2}H_0(\lambda,u)$. To recover the actual lower
+limit we must add back a positive term. Indeed,
+$d_{\log}/\lambda\to0$ and the quotient in \eqref{eq:primitive0}
+tends to $\gamma$ at $(\lambda,v)=(0,0)$. Thus
+$J_0(t,\bar a_n,\eps)\sim\gamma\eps^{p+1}$ uniformly on
+$0\le t\le d_{\log}$, and the correction is
+\[
+ 2\sqrt2\int_0^{d_{\log}}\sqrt t\,J_0(t,\bar a_n,\eps)\dd t
+        \sim\frac{4\sqrt2}{3}\gamma\eps^{p+1}d_{\log}^{3/2}
+        =2\gamma\eps^{p+2}w_{\log}.
+\]
+By \eqref{eq:edgeconv}, $\max_{u\in I_+}P(\lambda u)=P_{\rm deep}$.
+The correction is independent of $u$, and the error bound
+holds uniformly on $I_+$. Thus taking maxima on both sides
+preserves the error bound and gives \eqref{eq:ordering}.
+\end{proof}
+
+Since $\eps^{p+2}=\lambda^{n+q}$, the exponents satisfy
+\[
+     n+\tfrac32+(q-2)<n+q<n+\tfrac32+(q-1).
+\]
+In \eqref{eq:ordering} the sign of the first nonzero
+$H_+^{(j)}(0)$ with $0\le j\le q-2$ therefore decides which
+peak is higher. If all these derivatives vanish, smoothness gives
+$H_+(\lambda)=O(\lambda^{q-1})$ and the positive logarithmic
+term decides in favor of the deeper peak.
+
+\subsection{From the highest local peak to the global maximum}
+The period attains its maximum on the compact curve used in
+Proposition~\ref{prop:count} at an interior point. If there
+are two peaks, their heights differ for all sufficiently small
+$\eps$. Indeed, any sequence of equal heights would contradict
+either \eqref{eq:primitive} or, in the case of cancellation,
+\eqref{eq:ordering} with the comparison through degree $q-2$.
+
+By Step~1 of the proof of Proposition~\ref{prop:count}, every
+critical sequence on the curve satisfies \eqref{eq:escape}.
+Since $d\to0$, \eqref{eq:approach} gives convergence to
+$(0,\Gamma)$. In particular the highest peak eventually lies
+in the fixed neighborhood $U$. Every pair in $U$ belongs to
+the curve, so the maximum in $U$ is unique.
+
+For the global assertion in Theorem~\ref{th:main} assume now
+\eqref{eq:gaps}. The slow period of the highest peak tends to
+$P_0$ by \eqref{eq:weighted}. By Proposition~\ref{prop:gap}
+there is a fixed $\nu>0$ such that $P\le P_0-\nu$ for every
+pair outside $U$ with $a\in I$ and all sufficiently small
+$\eps$. Hence the peak in $U$ is the unique global maximum
+on $I$.
