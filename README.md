@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology · December 22, 2026**
 
-[Read the paper (PDF)](longest-period-canard-author.pdf) · [Download the complete source and reproducibility package](longest-period-canard-author-source.zip)
+[Read the paper (PDF)](longest-period-canard-author.pdf) · [Download the complete source and reproducibility package](longest-period-canard-author-source.zip) · [Zenodo DOI: 10.5281/zenodo.25517883](https://doi.org/10.5281/zenodo.25517883)
 
 ## The problem
 
