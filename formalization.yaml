@@ -1,0 +1,49 @@
+version: v0.4
+project:
+  name: "The longest-period canard in Liénard systems"
+  description: >-
+    Lean formalization of the four main results of the paper: Theorems 1–3
+    and Corollary 4. They cover global longest-period canard existence,
+    uniqueness at order zero, higher-order critical-point counting and
+    peak selection, the specified degree-thirteen family, the uniform
+    critical-pair asymptotics, and the Van der Pol specialization on
+    the stated bias half-line. Four independently stated Comparator targets
+    correspond to the exact four named paper statements.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: [math.DS]
+  msc2020: [34C07, 34E15]
+sources:
+  - title: "The longest-period canard in Liénard systems with an additive bias"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "10.5281/zenodo.25517883"
+    location: "https://github.com/h-lu/longest-period-canard-lienard/blob/20eb7ed9eb1f1c35704efc3860faa0c243760bc5/longest-period-canard-author.pdf"
+    relationship: formalizes
+    note: "Frozen source 7ff72fc6b055d8c6c7e217ae5b1cf3657e131a30, sections 1–8. All four main results (Theorems 1–3 and Corollary 4) formalized and locally verified."
+related_formalizations:
+  - id: "h-lu/i41-quadratic-cyclicity"
+    relationship: adapts
+    note: "General ODE proofs extracted from d8b10c3089f21af575d4c0828ca4c202b1353ec8, not the quadratic cyclicity theorem."
+  - id: "openai/NavierStokesAndEuler"
+    relationship: adapts
+    note: "Finite-interval linear ODE theory from NavierStokes/TangentODE.lean, 8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538."
+  - id: "h-lu/rk-canard-thresholds-public"
+    relationship: adapts
+    note: "Continuous finite endpoint and propagator estimates from rkA/RKPilot/GeneralTableau, 96810fe8ca2effe29bcae322b49181e6735d4457."
+status:
+  scope: "All four main theorems (Theorem 1, Theorem 2, Theorem 3, Corollary 4) proved in Solution and matched against standalone Mathlib-only Challenge via 6-kernel bwrap Comparator (--*-from-export) on clean rebuild; official registry verification is separate."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib."
+  notes: "AI-assisted Lean proof development and documentation; no independent human verification asserted."
+review:
+  status: "Local clean build and native Comparator accepted"
+  notes: "Local machine verification completed. The author approved Apache-2.0 for original Lean sources only; third-party licenses and paper terms are unchanged. Official verification is a separate step."
