@@ -1,0 +1,43 @@
+name: Lean formal verification
+
+on:
+  push:
+    branches: [main, 'lean/**']
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-canard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  main-theorems:
+    name: Theorems 1–3 and Corollary 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formalization
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build and verify statements and axioms
+        working-directory: formalization
+        run: |
+          lake build Challenge Solution
+          mapfile -t targets < <(jq -r '.theorem_names[]' comparator.json)
+          lake env lean --run Audit.lean "${targets[@]}"
+          for target in "${targets[@]}"; do
+            printf 'import Solution\n#print axioms %s\n' "$target" | lake env lean --stdin
+          done

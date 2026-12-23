@@ -33,6 +33,14 @@ The main estimate separates the period derivative into two competing terms: a po
 
 Start with the illustrated Introduction, then Section 1 (the main theorems). The proofs and precise hypotheses are in the manuscript.
 
+## Lean formalization
+
+[![Lean formal verification](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml)
+
+The paper's Theorems 1–3 and Corollary 4 are formalized in Lean 4. The four independent statements in [Challenge.lean](formalization/Challenge.lean) cover the general critical-period and maximum classification, the degree-13 two-peak example, the lifted Airy passage, and the classical van der Pol result. [Solution.lean](formalization/Solution.lean) contains the corresponding verified proofs; the independent statements are matched by [comparator.json](formalization/comparator.json).
+
+The local frozen version passed a clean build, replay of 463 modules, 2,288 target checks with con-ron, and six-kernel comparison of all four main statements. The development contains 464 Lean source files (92,672 lines). See the [formalization guide](formalization/README.md) for reproduction, [reuse and attribution](formalization/REUSE.md), and [code license scope](formalization/LICENSE-SCOPE.md).
+
 ## Files and reproduction
 
 - `longest-period-canard-author.pdf`: final 34-page author manuscript.

@@ -1,0 +1,117 @@
+version: v0.4
+project:
+  name: "The longest-period canard in Liénard systems"
+  description: >-
+    Compact-interval Riccati uniqueness, orbit and least-period definitions,
+    inverse branches, singular integrals, and Van der Pol input conditions
+    and exclusion for nonnegative bias. The degree-thirteen example satisfies
+    the hypotheses, including the gap tests. Airy profile, pole and boundary
+    arcs, weighted lift geometry and Hausdorff criterion are proved. For
+    prescribed escaping crossings, physical cycles with least periods exist;
+    their weighted Hausdorff limit, excursion equivalent, bias expansion
+    and leading scaled period and weighted time are proved. Exit height
+    and scaled exit time converge in C3 in the initial value, with bounded
+    mixed derivatives through order three. The first-return derivative,
+    smooth hyperbolic continuation and stability of the constructed families
+    including the case of vanishing leading divergence integral are proved.
+    A common open wedge of escaping labels has a smooth local parametrization
+    at fixed epsilon, with nonvanishing exponentially small bias derivative.
+    Multiplicity of a stationary point is invariant under this change of
+    coordinate. At fixed bias the leftward crossing derivative, its mass,
+    exponential localization and two-sided transmission estimates are proved.
+    The normalized pulse, weighted masses, fixed-bias logarithmic derivative
+    limit for k and order-zero approach time derivative are proved.
+    These two first derivatives are transferred to the actual closed
+    family with exponentially small errors. The response of the remaining
+    slow time is proved by aligned finite differences. For order zero a
+    hyperbolic local peak exists on the actual bias continuation, with
+    the cubic excursion law and lifted limit. This includes an attracting
+    Van der Pol peak. The fixed-bias second variation of the approach
+    and the cancellation of its two leading half-masses are proved.
+    Second differences through the exit, jump and slow legs retain the
+    unknown second increment of the closing bias. The central comparison
+    controls this increment and gives strict negative period curvature
+    at stationary points for order zero. Uniqueness and strict maximality
+    hold on the constructed label interval. The incoming Airy error is
+    bounded by O(delta + exp(-w)); at order-zero stationary points the
+    action differs from log(1/delta) by O(1). The weighted approach time
+    has its logarithmic term with a bounded physical-time error. For
+    initial data O(delta) from the Airy profile, the logarithmic exit
+    height and time corrections are proved. The constructed order-zero
+    peak satisfies (1.10), including the Van der Pol specialization.
+    At every finite order a maximum is attained on the constructed
+    label interval. All its stationary labels satisfy (1.10) with a
+    uniform bounded remainder and have the asserted lifted limit.
+    For arbitrary cycles in the bias interval, compact confinement,
+    two height arcs, uniqueness of the horizontal turns and limiting
+    inequalities for the extrema are proved. The uniform time estimate
+    in the equilibrium strip, the three singular period formulas and the
+    uniform period gap outside each transition neighborhood are proved.
+    A cubic barrier forces the bias of every nearby cycle into the
+    matching window. In a fixed neighborhood all sufficiently deep
+    crossings are recovered on the constructed family. A strict exit
+    gap and an estimate on both parts of the slow time exclude all
+    remaining competitors for the largest period. This proves attainment
+    at all finite orders and uniqueness at order zero, globally under
+    the gaps. Corollary 4 holds on the full bias half-line, including
+    its lifted limit. The fold arc near each remaining cycle has a
+    smooth exit-height and bias chart, with positive fixed-bias time
+    derivative and exponentially small entry response to exit height.
+    After solving for the closing bias the remaining cycles have
+    positive least-period derivative in exit height. All nearby pairs
+    have complete smooth local charts. Theorem 3 holds uniformly over
+    all critical pairs, as does the bounded period remainder. At order
+    zero exactly one critical pair occurs and it is simple. All actual
+    cycles in a fixed neighborhood lie in a single connected smooth
+    component containing the constructed label interval. Higher-order
+    directional derivatives, logarithmic variation bounds (`ClosingHigher`,
+    `PeriodPrecision`), Newton-slope critical multiplicity counting (at most 3
+    counted with multiplicity, 1–2 simple nondegenerate local maxima in
+    `PeriodNewton`, `CriticalCount`), and resonant Taylor dichotomy / peak-height
+    ordering (`PeakOrdering`) complete all four main results of the paper:
+    Theorem 1 (`LongestPeriod.theorem_one`), Theorem 2
+    (`LongestPeriod.theorem_two`, including the degree-13 polynomial family,
+    exact two local maxima, uniform repelling and regular bias coordinate on
+    `[sLog, sDeep]`, crossing/depth asymptotics, and global winner switch at
+    `b = 11/3`), Theorem 3 (`Passage.theorem_three`), and Corollary 4
+    (`LongestPeriod.corollary_four`). Standalone Mathlib-only
+    `Challenge.lean` (458 lines, 27,246 bytes, 56 definitions with 0 `sorry`)
+    and `Solution.lean` package all four `LongestPeriod.Paper.*` theorems in
+    `comparator.json`.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: [math.DS]
+  msc2020: [34C07, 34E15]
+sources:
+  - title: "The longest-period canard in Liénard systems with an additive bias"
+    authors: ["Haibo Lu"]
+    type: paper
+    id: "10.5281/zenodo.25517883"
+    relationship: formalizes
+    note: "Frozen source 7ff72fc6b055d8c6c7e217ae5b1cf3657e131a30, sections 1–8. All four main results (Theorems 1–3 and Corollary 4) formalized and locally verified."
+related_formalizations:
+  - id: "h-lu/i41-quadratic-cyclicity"
+    relationship: adapts
+    note: "General ODE proofs extracted from d8b10c3089f21af575d4c0828ca4c202b1353ec8, not the quadratic cyclicity theorem."
+  - id: "openai/NavierStokesAndEuler"
+    relationship: adapts
+    note: "Finite-interval linear ODE theory from NavierStokes/TangentODE.lean, 8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538."
+  - id: "h-lu/rk-canard-thresholds-public"
+    relationship: adapts
+    note: "Continuous finite endpoint and propagator estimates from rkA/RKPilot/GeneralTableau, 96810fe8ca2effe29bcae322b49181e6735d4457."
+status:
+  scope: "All four main theorems (Theorem 1, Theorem 2, Theorem 3, Corollary 4) proved in Solution and matched against standalone Mathlib-only Challenge via 6-kernel bwrap Comparator (--*-from-export) on clean rebuild; remote Palomar official preflight and registry submission not run."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib."
+  notes: "AI-assisted Lean proof development and documentation; no independent human verification asserted."
+review:
+  status: unchecked
+  notes: "Local machine verification completed. The author approved Apache-2.0 for original Lean sources only; third-party licenses and paper terms are unchanged. Official preflight and registry submission have not been requested."
