@@ -35,6 +35,8 @@ Start with the illustrated Introduction, then Section 1 (the main theorems). The
 
 ## Lean formalization
 
+**Official Palomar registration:** [PALOMAR-2026-12-24-000168 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000168&version=1). The four complete declarations (Theorems 1–3 and Corollary 4) were accepted with the three standard axioms and independent kernels. The registered source is [the preserved revision](https://github.com/h-lu/longest-period-canard-lienard/tree/f96ee0899e55c0bebc25655df246d970d3985dd0).
+
 [![Lean formal verification](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml)
 
 The paper's Theorems 1–3 and Corollary 4 are formalized in Lean 4. The four independent statements in [Challenge.lean](formalization/Challenge.lean) cover the general critical-period and maximum classification, the degree-13 two-peak example, the lifted Airy passage, and the classical van der Pol result. [Solution.lean](formalization/Solution.lean) contains the corresponding verified proofs; the independent statements are matched by [comparator.json](formalization/comparator.json).
