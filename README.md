@@ -1,5 +1,9 @@
 # The longest-period canard in Liénard systems with an additive bias
 
+[![Lean formal verification](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/longest-period-canard-lienard/actions/runs/51571009843)
+
+**Formalization scope:** Theorems 1–3 and Corollary 4, including general maximum classification, the degree-13 example, lifted Airy passage and van der Pol result; main CI passed. [verification run](https://github.com/h-lu/longest-period-canard-lienard/actions/runs/51571009843).
+
 **Haibo Lu · Shanghai Institute of Technology · December 22, 2026**
 
 [Read the paper (PDF)](longest-period-canard-author.pdf) · [Download the complete source and reproducibility package](longest-period-canard-author-source.zip) · [Zenodo DOI: 10.5281/zenodo.25517883](https://doi.org/10.5281/zenodo.25517883)
@@ -37,7 +41,7 @@ Start with the illustrated Introduction, then Section 1 (the main theorems). The
 
 **Official Palomar registration:** [PALOMAR-2026-12-24-000168 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000168&version=1). The four complete declarations (Theorems 1–3 and Corollary 4) were accepted with the three standard axioms and independent kernels. The registered source is [the preserved revision](https://github.com/h-lu/longest-period-canard-lienard/tree/f96ee0899e55c0bebc25655df246d970d3985dd0).
 
-[![Lean formal verification](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/longest-period-canard-lienard/actions/workflows/lean.yml)
+
 
 The paper's Theorems 1–3 and Corollary 4 are formalized in Lean 4. The four independent statements in [Challenge.lean](formalization/Challenge.lean) cover the general critical-period and maximum classification, the degree-13 two-peak example, the lifted Airy passage, and the classical van der Pol result. [Solution.lean](formalization/Solution.lean) contains the corresponding verified proofs; the independent statements are matched by [comparator.json](formalization/comparator.json).
 
